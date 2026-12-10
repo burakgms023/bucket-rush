@@ -1,0 +1,33 @@
+rules_version = '2';
+// Free (Spark) plan: no Cloud Functions, so these rules are the only score check.
+// shortcut: no per-player rate limit and old weekly boards stay writable; add a Cloud Function if cheating shows up (needs Blaze).
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Highest score a human can plausibly reach on each board (same caps the old submitScore function used).
+    function cap(b) {
+      let caps = {'classic_easy': 220, 'classic_medium': 200, 'classic_hard': 180, 'sudden': 400, 'money': 30, 'overtime': 900};
+      return b in caps ? caps[b] : (b.matches('week_[0-9]{4}-W[0-9]{2}') ? 200 : 0);
+    }
+    function validScore(b, uid) {
+      let d = request.resource.data;
+      return request.auth != null && request.auth.uid == uid
+        && d.keys().hasOnly(['score', 'uid', 'name', 'avatar', 'country'])
+        && d.uid == uid
+        && d.score is int && d.score > 0 && d.score <= cap(b)
+        // a score never goes down; equal score = profile (name/avatar/flag) update
+        && (resource == null || d.score >= resource.data.score)
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 16
+        && d.avatar is string && d.avatar.matches('a([1-9]|10)')
+        && d.country is string && d.country.matches('([A-Z]{2})?');
+    }
+    // "delete my data" finds the player's scores on every board with a collection-group query
+    match /{path=**}/scores/{uid} {
+      allow read: if true;
+    }
+    match /boards/{board}/scores/{uid} {
+      allow read: if true;
+      allow create, update: if validScore(board, uid);
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

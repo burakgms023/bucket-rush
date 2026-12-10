@@ -1,0 +1,11 @@
+node_modules
+dist
+android
+ios
+src/firebase-config.local.js
+
+# testers list holds other people's emails
+store/testers.md
+.env
+*.jks
+*.keystore

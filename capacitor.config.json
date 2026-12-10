@@ -1,0 +1,22 @@
+{
+  "appId": "com.bucketrush.game",
+  "appName": "Bucket Rush",
+  "webDir": "dist",
+  "backgroundColor": "#0b0e13",
+  "plugins": {
+    "AdMob": {
+      "initializeForTesting": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_ball",
+      "iconColor": "#FF6A1A"
+    },
+    "FirebaseAuthentication": {
+      "skipNativeAuth": false,
+      "providers": [
+        "playgames.google.com",
+        "gc.apple.com"
+      ]
+    }
+  }
+}

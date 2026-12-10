@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Basketball: Bucket Rush</title>
+<meta name="claude:search" content="Basketball: Bucket Rush is a mobile basketball shooting game on a half court with a cheering crowd, in Turkish and English. Swipe up to shoot in a career of 30 levels, one-minute classic games, sudden death, overtime, a daily 90-second All Star three-point contest and a weekly league. Players pick an avatar and country, earn coins from daily missions and login rewards, buy balls, courts, hoops and shot effects, and climb a world leaderboard. Arcade hoops, basketball shootout.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="cv" data-i18n-aria="court"></canvas>
+
+<!-- ===== Menu shell ===== -->
+<div id="menu">
+  <header class="bar">
+    <button class="prof" id="profBtn" data-i18n-aria="profileBtn">
+      <span class="av" id="pAv"></span><b class="lvb" id="lvBadge">1</b>
+      <span class="pinfo"><span class="pn"><span id="pFlag"></span><span id="pName"></span></span><span class="xpbar" aria-hidden="true"><i id="xpFill"></i></span></span>
+    </button>
+    <button class="chip coin" id="coinBtn" aria-label="Coin"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="10" fill="#ffc531"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c98a00" stroke-width="2"/></svg><span id="coins">0</span></button>
+  </header>
+
+  <main id="views">
+    <section class="view on" id="v-play">
+      <button class="banner" id="dailyBanner" hidden data-i18n="dailyReady"></button>
+      <article class="mode career" id="mCareer">
+        <div><h3 data-i18n="career"></h3><p id="careerSub"></p></div>
+        <div class="prog"><i id="careerFill"></i></div>
+        <span class="tag" id="careerStars"></span>
+      </article>
+      <article class="mode classic">
+        <div><h3 data-i18n="classic"></h3><p data-i18n="classicDesc"></p></div>
+        <div class="seg" id="diffs" role="group" data-i18n-aria="difficulty">
+          <button data-d="easy"><span data-i18n="easy"></span><small data-i18n="easySub"></small></button>
+          <button data-d="medium"><span data-i18n="medium"></span><small data-i18n="mediumSub"></small></button>
+          <button data-d="hard"><span data-i18n="hard"></span><small data-i18n="hardSub"></small></button>
+        </div>
+        <div class="row2"><span class="tag" id="bestClassic"></span><button class="go" data-mode="classic" data-i18n="play"></button></div>
+      </article>
+      <div class="duo">
+        <article class="mode sudden" data-mode="sudden"><h3 data-i18n="sudden"></h3><p data-i18n="suddenDesc"></p><span class="tag" id="bestSudden"></span></article>
+        <article class="mode money" id="mMoney" data-mode="money"><h3 data-i18n="money"></h3><p data-i18n="moneyDesc"></p><span class="tag" id="bestMoney"></span><span class="lock" id="moneyLock" hidden></span></article>
+      </div>
+      <article class="mode overtime" data-mode="overtime">
+        <div><h3 data-i18n="overtime"></h3><p data-i18n="overtimeDesc"></p></div>
+        <div class="row2"><span class="tag" id="bestOver"></span><span class="tag" data-i18n="otFaster"></span></div>
+      </article>
+      <article class="mode weekly" id="mWeekly">
+        <div><h3 data-i18n="weekly"></h3><p id="weekRule">—</p></div>
+        <div class="row2"><span class="league" id="leagueTag"></span><span class="tag" id="leagueNext"></span><span class="tag" id="weekEnds">—</span></div>
+      </article>
+    </section>
+
+    <section class="view" id="v-missions">
+      <div class="card"><div class="ttl"><h2 data-i18n="dailyLogin"></h2><span class="tag" id="loginStreak"></span></div>
+        <div class="cal" id="cal"></div>
+        <div class="row2"><button class="btn" id="claimLogin" data-i18n="claim"></button><button class="btn ad" id="claimLogin2"><span data-i18n="claimX2"></span> <small data-i18n="ad"></small></button></div>
+      </div>
+      <div class="card" id="leagueCard" hidden><div class="ttl"><h2 data-i18n="lastLeague"></h2></div><p id="leagueText"></p><button class="btn" id="claimLeague" data-i18n="claim"></button></div>
+      <div class="card"><div class="ttl"><h2 data-i18n="dailyMissions"></h2><span class="tag" id="missReset">—</span></div><ul class="list" id="missions"></ul></div>
+      <div class="card"><div class="ttl"><h2 data-i18n="achievements"></h2><span class="tag" id="achCount">0/0</span></div><ul class="list" id="achs"></ul></div>
+    </section>
+
+    <section class="view" id="v-shop">
+      <div class="card freec"><div><h2 data-i18n="freeCoins"></h2><p id="freeLeft"></p></div><button class="btn ad" id="freeCoins">+50 <small data-i18n="ad"></small></button></div>
+      <div class="seg tabs" id="shopTabs"><button data-k="balls" data-i18n="balls"></button><button data-k="scenes" data-i18n="scenes"></button><button data-k="hoops" data-i18n="hoops"></button><button data-k="trails" data-i18n="trails"></button></div>
+      <div class="grid" id="shopGrid"></div>
+    </section>
+
+    <section class="view" id="v-ranks">
+      <div class="chips" id="boardTabs"></div>
+      <div class="card"><div class="ttl"><h2 id="boardTitle"></h2><span class="tag" id="myBest">—</span></div>
+        <ol class="lb" id="lb"></ol><p class="note" id="lbNote"></p></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" data-i18n-aria="mainMenu">
+    <button data-v="play" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="tabPlay"></span></button>
+    <button data-v="missions"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9l2 2 4-4M9 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="tabMissions"></span><i class="dot" id="missDot" hidden></i></button>
+    <button data-v="shop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="tabShop"></span></button>
+    <button data-v="ranks"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="tabRanks"></span></button>
+  </nav>
+</div>
+
+<!-- ===== In-game HUD ===== -->
+<div id="hud" aria-live="polite">
+  <div class="pill"><small data-i18n="score"></small><div class="big" id="sc">0</div><div id="streak"></div></div>
+  <div class="pill" id="tmp"><small id="tmL"></small><div class="big" id="tm">60</div></div>
+  <button class="pill pbtn" id="pauseBtn" data-i18n-aria="pause">II</button>
+</div>
+<div id="goalBar"></div>
+<div id="zone" role="group" data-i18n-aria="zone"><button data-z="2" class="on" data-i18n="two"></button><button data-z="3" data-i18n="three"></button></div>
+<div class="hint" id="hint" data-i18n="hint"></div>
+<div id="count"></div>
+
+<!-- ===== Sheets ===== -->
+<div class="sheet" id="s-career"><div class="card">
+  <div class="ttl"><h2 data-i18n="career"></h2><button class="x" data-close data-i18n-aria="close">✕</button></div>
+  <div class="seg tabs" id="tourTabs"></div>
+  <div class="levels" id="levels"></div>
+  <p class="note" data-i18n="careerNote"></p>
+</div></div>
+
+<div class="sheet" id="s-level"><div class="card">
+  <div class="ttl"><h2 id="lvTitle"></h2><button class="x" data-close data-i18n-aria="close">✕</button></div>
+  <p class="sub" id="lvTour"></p>
+  <div class="goal" id="lvGoal"></div>
+  <ul class="facts" id="lvFacts"></ul>
+  <button class="play" id="lvPlay" data-i18n="start"></button>
+</div></div>
+
+<div class="sheet" id="s-league"><div class="card">
+  <div class="ttl"><h2 data-i18n="weekly"></h2><button class="x" data-close data-i18n-aria="close">✕</button></div>
+  <p class="sub" id="lgRule"></p>
+  <ol class="leagues" id="lgTable"></ol>
+  <h3 class="how" data-i18n="leagueTitle"></h3>
+  <ul class="facts" id="lgHow"></ul>
+  <p class="note" id="lgEnds"></p>
+  <button class="play" id="lgPlay" data-i18n="play"></button>
+</div></div>
+
+<div class="sheet" id="s-result"><div class="card">
+  <h2 class="center" id="rTitle"></h2>
+  <div class="stars" id="rStars"></div>
+  <div class="score" id="rScore">0</div>
+  <p class="center badge" id="rBadge"></p>
+  <div class="stats"><div><b id="rMade">0</b><small data-i18n="made"></small></div><div><b id="rPct">0%</b><small data-i18n="accuracy"></small></div><div><b id="rStreak">0</b><small data-i18n="bestStreak"></small></div></div>
+  <div class="reward"><span data-i18n="earned"></span><b id="rCoins">+0</b><button class="btn ad" id="rDouble"><span data-i18n="x2"></span> <small data-i18n="ad"></small></button></div>
+  <p class="note" id="rNote"></p>
+  <button class="play" id="rNext"></button>
+  <div class="row2"><button class="btn ghost" id="rMenu" data-i18n="menu"></button><button class="btn ghost" id="rRanks" data-i18n="ranks"></button></div>
+</div></div>
+
+<div class="sheet" id="s-revive"><div class="card center">
+  <h2 data-i18n="missed"></h2><p class="sub" id="rvText"></p>
+  <button class="play" id="rvYes"><span data-i18n="cont"></span> <small data-i18n="ad"></small></button>
+  <button class="btn ghost wide" id="rvNo" data-i18n="end"></button>
+</div></div>
+
+<div class="sheet" id="s-pause"><div class="card center">
+  <h2 data-i18n="paused"></h2><button class="play" id="psResume" data-i18n="resume"></button><button class="btn ghost wide" id="psQuit" data-i18n="quit"></button>
+</div></div>
+
+<div class="sheet" id="s-settings"><div class="card">
+  <div class="ttl"><h2 data-i18n="profile"></h2><button class="x" data-close data-i18n-aria="close">✕</button></div>
+  <div class="me">
+    <span class="av big" id="sAv"></span>
+    <div><b id="sName"></b><small id="sAcct"></small></div>
+  </div>
+  <label class="lbl" for="nick" data-i18n="nick"></label>
+  <input id="nick" maxlength="16" autocomplete="nickname" data-i18n-ph="nickPh">
+  <span class="lbl" data-i18n="avatar"></span>
+  <div class="avgrid" id="avGrid" role="radiogroup"></div>
+  <div class="two">
+    <div><label class="lbl" for="country" data-i18n="country"></label><select id="country"></select></div>
+    <div><label class="lbl" for="langSel" data-i18n="language"></label><select id="langSel"><option value="auto" data-i18n="langAuto"></option><option value="tr">Türkçe</option><option value="en">English</option></select></div>
+  </div>
+  <div class="toggles">
+    <label><input type="checkbox" id="optSound"> <span data-i18n="sound"></span></label>
+    <label><input type="checkbox" id="optVoice"> <span data-i18n="voice"></span></label>
+    <label><input type="checkbox" id="optHaptic"> <span data-i18n="haptics"></span></label>
+    <label><input type="checkbox" id="optNotif"> <span data-i18n="reminder"></span></label>
+    <label><input type="checkbox" id="optNews"> <span data-i18n="news"></span></label>
+  </div>
+  <div class="stats" id="profStats"></div>
+  <p class="note" data-i18n="privacy"></p>
+  <button class="btn ghost wide" id="adPriv" data-i18n="adPrivacy" hidden></button>
+  <button class="btn ghost wide danger" id="wipe" data-i18n="wipe"></button>
+</div></div>
+
+<div class="sheet" id="s-confirm"><div class="card center">
+  <h2 data-i18n="sure"></h2><p class="sub" data-i18n="wipeText"></p>
+  <button class="btn wide danger" id="cfYes" data-i18n="yesWipe"></button><button class="btn ghost wide" id="cfNo" data-i18n="cancel"></button>
+</div></div>
+
+<div class="sheet" id="s-welcome"><div class="card center">
+  <div class="hero" aria-hidden="true"><i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i><i class="floor"></i><i class="shadow"></i><canvas id="wBall" width="240" height="240"></canvas></div>
+  <small class="logo-pre">BASKETBALL</small>
+  <h1 class="logo">BUCKET RUSH</h1>
+  <p class="sub" data-i18n="tagline"></p>
+  <label class="lbl" for="wNick" data-i18n="nick"></label>
+  <input id="wNick" maxlength="16" data-i18n-ph="nickPh">
+  <span class="lbl" data-i18n="avatar"></span>
+  <div class="avgrid" id="wAvGrid" role="radiogroup"></div>
+  <label class="lbl" for="wCountry" data-i18n="country"></label><select id="wCountry"></select>
+  <button class="play" id="wGo" data-i18n="start"></button>
+</div></div>
+
+<div class="sheet" id="s-pick"><div class="card pk" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+  <div class="pkhead"><h2 id="pkTitle"></h2><button class="x" id="pkX" aria-label="×">✕</button></div>
+  <input id="pkQ" type="search" autocomplete="off" data-i18n-ph="search">
+  <div class="pklist" id="pkList" role="listbox"></div>
+</div></div>
+
+<div id="adDemo" role="dialog" aria-label="Demo"><div><small data-i18n="adDemo"></small><b>3</b></div></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="rotate" role="alert"><svg viewBox="0 0 24 24" width="64" height="64"><rect x="7" y="2" width="10" height="20" rx="2" fill="none" stroke="#ff6a1a" stroke-width="2"/><circle cx="12" cy="18.5" r="1" fill="#ff6a1a"/></svg><b data-i18n="rotate"></b><span data-i18n="rotateSub"></span></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
