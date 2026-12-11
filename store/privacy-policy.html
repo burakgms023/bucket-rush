@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bucket Rush gizlilik politikası</title>
+<title>Gizlilik Politikası | Basketball: Bucket Rush</title>
 <meta name="claude:search" content="Privacy policy for the mobile basketball game Basketball: Bucket Rush, in Turkish and English. A dark arcade-styled page with a data map showing what stays on the phone, what goes to Firebase in Europe and what Google AdMob uses, followed by sections on legal basis, ads and consent, security, retention, user rights under GDPR and KVKK, and how to delete data in the game.">
 <meta name="theme-color" content="#0b0e13">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +30,7 @@ b{font-weight:700}
 header{padding-top:clamp(20px,4vw,40px);padding-bottom:clamp(24px,4vw,44px);background:radial-gradient(70% 120% at 18% 0%,#3a1d0c 0%,#160d08 48%,var(--bg) 100%);border-bottom:1px solid var(--hair)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,4vw,36px)}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Bungee,var(--fd);font-size:20px;line-height:1;color:var(--or)}
-.logo svg{flex:none}
+.logo img{flex:none;border-radius:10px;box-shadow:0 0 0 1px #ffffff1a}
 .sw{display:flex;padding:3px;border-radius:12px;background:#0b0e13cc;box-shadow:inset 0 0 0 1px var(--hair)}
 .sw button{font:700 15px/1 Rubik,sans-serif;min-height:40px;padding:0 16px;border:0;border-radius:9px;background:none;color:var(--mut);cursor:pointer}
 .sw button[aria-pressed=true]{background:var(--or);color:#fff}
@@ -98,7 +101,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;padding-bottom:28px;col
 <header class="band">
  <div class="wrap">
   <div class="top">
-   <a class="logo" href="./"><svg width="30" height="30" aria-hidden="true"><use href="#ball"/></svg>Bucket Rush</a>
+   <a class="logo" href="./"><img src="icon-192.png" width="40" height="40" alt="">Bucket Rush</a>
    <div class="sw" role="group" aria-label="Dil / Language"><button id="bTr" aria-pressed="true">Türkçe</button><button id="bEn" aria-pressed="false">English</button></div>
   </div>
 
@@ -300,7 +303,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;padding-bottom:28px;col
   const build = l => { toc.innerHTML = '<ol>' + [...document.querySelectorAll('#' + l + ' section')].map(s => '<li><a href="#' + s.id + '">' + s.querySelector('h2 em').textContent + '</a></li>').join('') + '</ol>'; toc.setAttribute('aria-label', l === 'tr' ? 'İçindekiler' : 'Contents') };
   const set = l => {
     for (const x of ['tr', 'en']) { const on = x === l; document.getElementById(x).hidden = !on; document.getElementById('h' + (x === 'tr' ? 'Tr' : 'En')).hidden = !on; document.getElementById(x === 'tr' ? 'bTr' : 'bEn').setAttribute('aria-pressed', on) }
-    document.documentElement.lang = l; document.title = l === 'tr' ? 'Bucket Rush gizlilik politikası' : 'Bucket Rush privacy policy'; build(l);
+    document.documentElement.lang = l; document.title = (l === 'tr' ? 'Gizlilik Politikası' : 'Privacy Policy') + ' | Basketball: Bucket Rush'; build(l);
   };
   document.getElementById('bTr').onclick = () => set('tr');
   document.getElementById('bEn').onclick = () => set('en');
