@@ -7,6 +7,8 @@
 <meta name="claude:search" content="Basketball: Bucket Rush is a mobile basketball shooting game on a half court with a cheering crowd, in Turkish and English. Swipe up to shoot in a career of 30 levels, one-minute classic games, sudden death, overtime, a daily 90-second All Star three-point contest and a weekly league. Players pick an avatar and country, earn coins from daily missions and login rewards, buy balls, courts, hoops and shot effects, and climb a world leaderboard. Arcade hoops, basketball shootout.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="stylesheet" href="./src/style.css">
+<!-- hide the half-built menu until main.js has filled it (first launch showed empty panels for ~2 s) -->
+<style>body:not(.ready)>*{visibility:hidden}</style>
 </head>
 <body>
 <canvas id="cv" data-i18n-aria="court"></canvas>

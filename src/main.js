@@ -434,6 +434,7 @@ if (!P.name) {
   avatarGrid('#wAvGrid', wAv, id => { wAv = id }); countrySelect('#wCountry', P.country); sheet('welcome'); $('#wNick').value = '';
   E.drawBall($('#wBall').getContext('2d'), 120, 120, 104, BALLS[0], .6);   // the game's own ball, drawn once for the intro
 }
+document.body.classList.add('ready');
 $('#wGo').onclick = () => {
   St.setName($('#wNick').value || t('player') + Math.floor(100 + Math.random() * 900)); St.setAvatar(wAv); St.setCountry($('#wCountry').value);
   sheet('welcome', false); renderHeader(); sfx.tap(); scheduleDaily(P.settings.notif);

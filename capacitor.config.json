@@ -17,6 +17,10 @@
         "playgames.google.com",
         "gc.apple.com"
       ]
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
     }
   }
 }

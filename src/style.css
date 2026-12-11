@@ -9,7 +9,7 @@
 --ink:#f3f5f8;--mut:#98a2b0;--or:#ff6a1a;--or2:#e5520a;--orsoft:#ff6a1a24;--gold:#ffc531;--ok:#2fbf71;--bad:#ef4b3c;--ad:#2f6fdd;
 --card:var(--panel);--line:var(--hair);--chip:var(--raise);
 --fd:"Barlow Condensed",Rubik,sans-serif;
---sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+--sat:max(env(safe-area-inset-top),var(--safe-area-inset-top,0px));--sab:max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px))}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 canvas#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;will-change:transform}
@@ -252,7 +252,7 @@ ol.leagues li.me{box-shadow:inset 0 0 0 1px var(--lc)}ol.leagues li b{margin-lef
 /* ---------- intro: dark arena, spotlights, the game ball bouncing on hardwood ---------- */
 #s-welcome{align-items:stretch;overflow-y:auto;background:radial-gradient(90% 55% at 50% 18%,#3a1d0c 0%,#120b08 55%,#07080b 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
 #s-welcome>.card{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;max-height:none;overflow:visible;margin:auto 0;padding-top:0}
-.hero{position:relative;height:clamp(190px,32vh,280px);margin:0 -16px 6px;overflow:hidden}
+.hero{position:relative;height:clamp(150px,24vh,280px);margin:0 -16px 6px;overflow:hidden}
 .hero .beam{position:absolute;top:-20%;width:38%;height:130%;transform-origin:50% 0;background:linear-gradient(#ffe2b866,#ffe2b800 80%);filter:blur(6px);opacity:.55;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
 .hero .b1{left:-6%;transform:rotate(-24deg)}.hero .b2{left:31%;opacity:.8}.hero .b3{right:-6%;transform:rotate(24deg)}
 .hero .floor{position:absolute;left:-10%;right:-10%;bottom:0;height:34%;background:repeating-linear-gradient(90deg,#8a4b22 0 34px,#7a4019 34px 36px,#93542a 36px 70px,#7a4019 70px 72px);transform:perspective(220px) rotateX(48deg);transform-origin:50% 100%;
@@ -264,5 +264,7 @@ ol.leagues li.me{box-shadow:inset 0 0 0 1px var(--lc)}ol.leagues li b{margin-lef
 #s-welcome .logo{font-size:clamp(46px,14vw,64px);line-height:.95;text-shadow:0 0 40px #ff6a1a55}
 #s-welcome .logo-pre{color:#ffcf9e;margin-bottom:2px}
 #s-welcome .sub{margin-bottom:6px}
+/* the form is taller than short phones: keep START pinned above the gesture bar instead of below the fold */
+#s-welcome .play{position:sticky;bottom:0;z-index:1;box-shadow:0 12px 0 12px #07080b}
 @media (prefers-reduced-motion:reduce){#wBall,.hero .shadow{animation:none}}
 .hero{-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}

@@ -372,9 +372,7 @@ function draw(dt){
   poly([m(bc[3],bc[2],.06),m(bc[3],bc[2],.22),m(bc[0],bc[1],.12),m(bc[0],bc[1],-.04)],true);cx.fill();cx.fillStyle='rgba(255,255,255,.22)';poly([m(bc[3],bc[2],.28),m(bc[3],bc[2],.34),m(bc[0],bc[1],.24),m(bc[0],bc[1],.18)],true);cx.fill();
   cx.strokeStyle=HP.frame;cx.lineWidth=Math.max(2,k*.05);poly([proj(hx-.295,hoop.y,BOARD_Z),proj(hx+.295,hoop.y,BOARD_Z),proj(hx+.295,hoop.y+.45,BOARD_Z),proj(hx-.295,hoop.y+.45,BOARD_Z)],true);cx.stroke()}
  box(hx-.93,hx+.93,hoop.y-.3,hoop.y-.15,BOARD_Z-.08,BOARD_Z+.05,BLUE);box(hx-.93,hx-.85,hoop.y-.15,hoop.y+.3,BOARD_Z-.08,BOARD_Z+.05,BLUE);box(hx+.85,hx+.93,hoop.y-.15,hoop.y+.3,BOARD_Z-.08,BOARD_Z+.05,BLUE);
- box(hx-.32,hx+.32,hoop.y+.94,hoop.y+1.24,BOARD_Z-.12,BOARD_Z+.02,'#18191e');
- {const ck=proj(hx,hoop.y+1.09,BOARD_Z+.03);if(ck){cx.font=Math.round(ck.k*.24)+'px Bungee,sans-serif';cx.textAlign='center';cx.textBaseline='middle';
-  const tt=clockVal();cx.fillStyle=tt<=10&&S.active&&cfg.time?'#ff3b2f':'#ffb03a';cx.shadowColor=cx.fillStyle;cx.shadowBlur=8;cx.fillText(String(tt).padStart(2,'0'),ck.x,ck.y+1);cx.shadowBlur=0;cx.textBaseline='alphabetic'}}
+ shotClock(hx,t);
  const bp=proj(ball.x,ball.y,ball.z),inside=Math.hypot(ball.x-hoop.x,ball.z-hoop.z)<RIM_R+BALL_R&&ball.y<hoop.y+.05&&ball.y>hoop.y-.6;
  const rim=rimPts(hoop.y,RIM_R,32),rw=Math.max(2.5,(rim[0].p?rim[0].p.k:40)*.042);
  // rim bracket: solid plate from board to rim
@@ -476,6 +474,28 @@ function armsFront(bp) {
   drawHand(a.x + r * (.45 - e * .3), a.y + r * (2.0 - e * 2.6) + back, s, -.22 + e * .2, flick);
 }
 
+// shot clock above the board: two posts, steel-framed housing, recessed LED panel with unlit "88" ghost digits,
+// tenths in the last 5 s and a red light bar that pulses in the last 10 s
+const SEG7={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'};
+function seg7(ch,x,y,w,h){const t=w*.25,g=t*.16,sk=w*.14,P=(px,py)=>[x+px+sk*(1-py/h),y+py],hs=(y0,x0,x1)=>[P(x0,y0),P(x0+t/2,y0-t/2),P(x1-t/2,y0-t/2),P(x1,y0),P(x1-t/2,y0+t/2),P(x0+t/2,y0+t/2)],vs=(x0,y0,y1)=>[P(x0,y0),P(x0+t/2,y0+t/2),P(x0+t/2,y1-t/2),P(x0,y1),P(x0-t/2,y1-t/2),P(x0-t/2,y0+t/2)];
+ const S7={a:hs(t/2,t/2+g,w-t/2-g),g:hs(h/2,t/2+g,w-t/2-g),d:hs(h-t/2,t/2+g,w-t/2-g),f:vs(t/2,t/2+g,h/2-g),b:vs(w-t/2,t/2+g,h/2-g),e:vs(t/2,h/2+g,h-t/2-g),c:vs(w-t/2,h/2+g,h-t/2-g)};
+ cx.beginPath();for(const k of SEG7[ch]||''){const q=S7[k];cx.moveTo(q[0][0],q[0][1]);for(let i=1;i<6;i++)cx.lineTo(q[i][0],q[i][1]);cx.closePath()}}
+function shotClock(hx,t){
+ box(hx-.2,hx-.15,hoop.y+.88,hoop.y+.97,BOARD_Z-.07,BOARD_Z-.02,'#8d949c');box(hx+.15,hx+.2,hoop.y+.88,hoop.y+.97,BOARD_Z-.07,BOARD_Z-.02,'#8d949c');
+ box(hx-.38,hx+.38,hoop.y+.96,hoop.y+1.32,BOARD_Z-.14,BOARD_Z+.02,'#1d2026');
+ const tl=proj(hx-.38,hoop.y+1.32,BOARD_Z+.02),br=proj(hx+.38,hoop.y+.96,BOARD_Z+.02);if(!tl||!br)return;
+ const X=tl.x,Y=tl.y,Wd=br.x-tl.x,Hd=br.y-tl.y,u=Hd/36;
+ cx.lineWidth=Math.max(1.5,u*1.6);cx.strokeStyle='#5d6570';cx.strokeRect(X,Y,Wd,Hd);cx.strokeStyle='rgba(255,255,255,.18)';cx.lineWidth=Math.max(1,u*.8);cx.beginPath();cx.moveTo(X+u,Y+u);cx.lineTo(X+Wd-u,Y+u);cx.stroke();
+ const px=X+u*3.5,py=Y+u*3.5,pw=Wd-u*7,ph=Hd-u*12,gr=cx.createLinearGradient(0,py,0,py+ph);gr.addColorStop(0,'#020304');gr.addColorStop(1,'#0c0e12');cx.fillStyle=gr;cx.fillRect(px,py,pw,ph);
+ const live=S.active&&cfg.time,tm=live?Math.max(0,S.time):0,tt=clockVal(),hot=live&&tt<=10,col=hot?'#ff3b2f':'#ffb03a';
+ const cells=live&&tm<5?[String(Math.floor(tm)),String(Math.floor(tm*10)%10)]:[...String(tt).padStart(2,'0')],n=cells.length;
+ const gap0=.28,dh=Math.min(ph*.86,pw/(n+(n-1)*gap0)/.56*.92),dw=dh*.56,gap=dw*gap0,x0=px+(pw-(dw*n+gap*(n-1)))/2,y0=py+(ph-dh)/2;
+ cx.fillStyle=hot?'rgba(255,59,47,.08)':'rgba(255,176,58,.07)';for(let i=0;i<n;i++){seg7('8',x0+i*(dw+gap),y0,dw,dh);cx.fill()}
+ cx.fillStyle=col;cx.shadowColor=col;cx.shadowBlur=u*5;for(let i=0;i<n;i++){seg7(cells[i],x0+i*(dw+gap),y0,dw,dh);cx.fill()}
+ if(live&&tm<5){cx.beginPath();cx.arc(x0+dw+gap*.42,y0+dh-dw*.11,dw*.11,0,7);cx.fill()}
+ cx.shadowBlur=0;
+ const on=hot&&(tt>3||Math.sin(t*16)>0),ly=Y+Hd-u*6.5;cx.fillStyle=on?'#ff2a1f':'#3a1513';if(on){cx.shadowColor='#ff2a1f';cx.shadowBlur=u*6}
+ cx.fillRect(px,ly,pw,u*3.2);cx.shadowBlur=0}
 function clockVal(){if(cfg.mode==='money'&&!cfg.time)return 25-(S.rack*5+S.rackBall);if(cfg.mode==='sudden')return S.made;return S.active&&cfg.time?Math.ceil(S.time):(cfg.time||60)}
 
 
