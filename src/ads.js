@@ -9,7 +9,9 @@ const AD_UNITS = {
 // Google's sample ids: always serve test ads, safe to tap. Used on the developer's own phones
 // (hidden switch: tap the Profile stats 7 times) so nobody clicks real ads on their own app.
 const TEST_UNITS = { android: 'ca-app-pub-3940256099942544/5224354917', ios: 'ca-app-pub-3940256099942544/1712485313' };
-const TEST_KEY = 'bucketrush.testAds';
+// UMP hashed device ids (MD5 of ANDROID_ID, uppercase); logcat prints it as "addTestDeviceHashedId"
+const TEST_DEVICES = [];
+const TEST_KEY ='bucketrush.testAds';
 export const testAds = () => localStorage.getItem(TEST_KEY) === '1';
 export function toggleTestAds() { const on = !testAds(); localStorage.setItem(TEST_KEY, on ? '1' : '0'); return on }
 const native = Capacitor.isNativePlatform();
@@ -26,7 +28,9 @@ export async function initAds() {
     await AdMob.initialize({ initializeForTesting: testAds() });
     // Google UMP consent: EEA/UK/CH players must answer the AdMob consent message before ads load
     try {
-      const ci = await AdMob.requestConsentInfo();
+      // test switch on: pretend to be in the EEA and ask again on every launch (works only on TEST_DEVICES)
+      if (testAds()) await AdMob.resetConsentInfo();
+      const ci = await AdMob.requestConsentInfo(testAds() ? { debugGeography: 1 /* EEA */, testDeviceIdentifiers: TEST_DEVICES } : {});
       if (ci.status === 'REQUIRED' && ci.isConsentFormAvailable) await AdMob.showConsentForm();
       privacyNeeded = ci.privacyOptionsRequirementStatus === 'REQUIRED';
     } catch (e) { console.warn('consent', e) }
