@@ -9,8 +9,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, calm and plain: a legal page players can actually read
    IDEA the game's own broadcast screens: dark glass panels, hairlines, orange for what matters
@@ -18,6 +16,15 @@
    COLOUR night court #0b0e13, panel #12161d, ink #eef1f5, game orange #ff6a1a, green #3ecf8e for "never collected"
    TYPE Barlow Condensed italic for headings (the game's titles), Rubik for text, Bungee only for the logo
    LAYOUT laptop: header band with glow, summary + map full width, then sticky contents left and text right; phone: stacked, map panels one under another */
+/* fonts are self-hosted: the privacy page itself loads nothing from third parties */
+@font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:700 800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:700 800;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-800-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/rubik-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/rubik-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/rubik-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bungee';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bungee-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bungee';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bungee-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:dark;--bg:#0b0e13;--pan:#12161d;--raise:#181d26;--hair:#252c37;--ink:#eef1f5;--mut:#9aa4b1;--or:#ff6a1a;--or2:#ffb03a;--ok:#3ecf8e;--fd:"Barlow Condensed",Rubik,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
@@ -73,6 +80,7 @@ th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px sol
 th{font-weight:700;color:var(--mut);font-size:14px;background:var(--pan)}
 tr:last-child td{border-bottom:0}
 td:first-child{font-weight:500}
+.perm td:first-child code{font-size:13px;color:var(--mut);display:block;font-weight:400;overflow-wrap:anywhere}
 .steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
 .steps li{counter-increment:s;position:relative;padding:10px 0 10px 52px;min-height:44px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:var(--or);font-family:var(--fd);font-style:italic;font-weight:800;font-size:22px;color:#fff}
@@ -108,7 +116,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;padding-bottom:28px;col
   <div lang="tr" id="hTr">
    <h1>Gizlilik politikası</h1>
    <p class="lead">Oynamak için hesap, e-posta ya da gerçek ad gerekmez. Sıralamada görünmen için takma adın, avatarın, ülken ve skorların saklanır; reklamlar yalnızca sen izlemeyi seçince oynar.</p>
-   <p class="meta">Basketball: Bucket Rush · com.bucketrush.game · Son güncelleme: 11 Aralık 2026</p>
+   <p class="meta">Basketball: Bucket Rush · com.bucketrush.game · Yürürlük ve son güncelleme: 11 Aralık 2026</p>
    <div class="map" aria-label="Hangi veri nerede">
     <div class="box dev"><div class="bh"><svg width="40" height="40" aria-hidden="true"><use href="#phone"/></svg><div><h3>Telefonunda</h3><small>Sadece cihazında kalır</small></div></div>
      <ul class="chips"><li>Coin ve eşyalar</li><li>Kariyer ilerlemesi</li><li>Görevler ve ödüller</li><li>İstatistikler</li><li>Ses, titreşim, dil</li><li>Bildirim tercihleri</li></ul>
@@ -126,7 +134,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;padding-bottom:28px;col
   <div lang="en" id="hEn" hidden>
    <h1>Privacy policy</h1>
    <p class="lead">You need no account, email or real name to play. Your nickname, avatar, country and scores are stored so you can appear on the leaderboards, and ads only play when you choose to watch one.</p>
-   <p class="meta">Basketball: Bucket Rush · com.bucketrush.game · Last updated: 11 December 2026</p>
+   <p class="meta">Basketball: Bucket Rush · com.bucketrush.game · Effective and last updated: 11 December 2026</p>
    <div class="map" aria-label="Which data goes where">
     <div class="box dev"><div class="bh"><svg width="40" height="40" aria-hidden="true"><use href="#phone"/></svg><div><h3>On your phone</h3><small>Never leaves your device</small></div></div>
      <ul class="chips"><li>Coins and items</li><li>Career progress</li><li>Missions and rewards</li><li>Stats</li><li>Sound, haptics, language</li><li>Notification choices</li></ul>
@@ -160,6 +168,10 @@ footer{border-top:1px solid var(--hair);padding-top:20px;padding-bottom:28px;col
    </tbody></table></div>
    <p>Takma adın, avatarın ve ülken herkese açık sıralamalarda diğer oyunculara görünür. Gerçek adını takma ad olarak kullanmamanı öneririz.</p>
    <p>Oyunda analiz, takip ya da çökme raporu aracı yoktur. Oyun konumunu, rehberini, fotoğraflarını veya mikrofonunu kullanmaz. Duyurucu sesi için cihazının kendi metin okuma özelliği kullanılabilir; bunun için hiçbir veri bize gelmez.</p></section>
+
+  <section id="tr-perm"><h2><em>Android izinleri</em>Her iznin ne işe yaradığı</h2>
+   <p>Oyunun Android sürümü aşağıdaki izinleri ister. Konum, kamera, mikrofon, rehber, depolama ve telefon numarası izinleri <b>yoktur</b>.</p>
+   <div class="scroll"><table class="stack perm"><thead><tr><th>İzin</th><th>Neden</th></tr></thead><tbody><tr><td data-l="İzin">İnternet erişimi<code>INTERNET, ACCESS_NETWORK_STATE</code></td><td data-l="Neden">Sıralamaları yüklemek, skorunu göndermek ve reklam getirmek. Bağlantı yoksa oyun çevrimdışı çalışır.</td></tr><tr><td data-l="İzin">Bildirim gönderme<code>POST_NOTIFICATIONS</code></td><td data-l="Neden">Günlük hatırlatmalar. Android 13 ve sonrasında ilk seferde sana sorulur; Profil'den veya telefon ayarlarından kapatabilirsin.</td></tr><tr><td data-l="İzin">Açılışta başlama, uyanık tutma, arka plan hizmeti<code>RECEIVE_BOOT_COMPLETED, WAKE_LOCK, FOREGROUND_SERVICE</code></td><td data-l="Neden">Telefon yeniden başladığında hatırlatmaları yeniden kurmak ve Google kütüphanelerinin kısa arka plan işlerini bitirmesi.</td></tr><tr><td data-l="İzin">Titreşim<code>VIBRATE</code></td><td data-l="Neden">Atış ve sayı anındaki dokunsal geri bildirim. Profil'den kapatılabilir.</td></tr><tr><td data-l="İzin">Reklam kimliği<code>AD_ID, ACCESS_ADSERVICES_AD_ID, ACCESS_ADSERVICES_ATTRIBUTION, ACCESS_ADSERVICES_TOPICS</code></td><td data-l="Neden">Google AdMob'un ödüllü reklam göstermesi ve Android'in Gizlilik Korumalı Alanı (Privacy Sandbox) reklam API'leri.</td></tr><tr><td data-l="İzin">Temel telefon durumu<code>READ_BASIC_PHONE_STATE</code></td><td data-l="Neden">Google'ın reklam kütüphanesi ekler; ağ türü gibi temel bilgiyi okur. Telefon numarana, aramalarına veya rehberine erişmez.</td></tr><tr><td data-l="İzin">Google Play hizmetleri ayarları<code>READ_GSERVICES</code></td><td data-l="Neden">Firebase ve AdMob'un Google Play hizmetleriyle çalışması için.</td></tr></tbody></table></div></section>
 
   <section id="tr-basis"><h2><em>Hukuki dayanak</em>Neden işleyebiliyoruz</h2>
    <ul>
@@ -210,7 +222,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;padding-bottom:28px;col
    <p class="note">Oyuna artık erişemiyorsan <a href="mailto:bucketrushgames@gmail.com?subject=Veri%20silme%20iste%C4%9Fi">bucketrushgames@gmail.com</a> adresine takma adını ve ülkeni yazarak silme isteyebilirsin. İstekler 30 gün içinde yerine getirilir.</p></section>
 
   <section id="tr-kids"><h2><em>Çocuklar</em>13 yaş altına yönelik değil</h2>
-   <p>Oyun 13 yaşından küçük çocuklara yönelik değildir ve bilerek onlardan kişisel bilgi toplamaz. Bir çocuğun bilgi paylaştığını düşünüyorsan bize yaz, kaydı sileriz.</p></section>
+   <p>Oyun 13 yaşından küçük çocuklara yönelik değildir ve ABD'deki COPPA dahil çocuk gizliliği kurallarına uygun olarak bilerek onlardan kişisel bilgi toplamaz. Bir çocuğun bilgi paylaştığını düşünüyorsan bize yaz, kaydı sileriz.</p></section>
 
   <section id="tr-changes"><h2><em>Değişiklikler</em>Güncellemeleri burada duyururuz</h2>
    <p>Bu politikayı zaman zaman güncelleyebiliriz. Güncel hali her zaman bu sayfadadır ve en üstteki tarih değişir. Önemli bir değişiklik olursa oyunun içinde de haber veririz.</p></section>
@@ -234,6 +246,10 @@ footer{border-top:1px solid var(--hair);padding-top:20px;padding-bottom:28px;col
    </tbody></table></div>
    <p>Your nickname, avatar and country are visible to other players on the public leaderboards. We suggest you do not use your real name as a nickname.</p>
    <p>The game contains no analytics, tracking or crash reporting tools. It does not use your location, contacts, photos or microphone. The announcer may use your device's built-in text-to-speech; no data reaches us for that.</p></section>
+
+  <section id="en-perm"><h2><em>Android permissions</em>What each permission is for</h2>
+   <p>The Android version of the game asks for the permissions below. It has <b>no</b> location, camera, microphone, contacts, storage or phone number permission.</p>
+   <div class="scroll"><table class="stack perm"><thead><tr><th>Permission</th><th>Why</th></tr></thead><tbody><tr><td data-l="Permission">Internet access<code>INTERNET, ACCESS_NETWORK_STATE</code></td><td data-l="Why">Load leaderboards, send your scores and fetch ads. Without a connection the game plays offline.</td></tr><tr><td data-l="Permission">Post notifications<code>POST_NOTIFICATIONS</code></td><td data-l="Why">Daily reminders. On Android 13 and later you are asked first; turn them off in Profile or in phone settings.</td></tr><tr><td data-l="Permission">Start at boot, keep awake, background service<code>RECEIVE_BOOT_COMPLETED, WAKE_LOCK, FOREGROUND_SERVICE</code></td><td data-l="Why">Re-schedule reminders after the phone restarts and let Google libraries finish short background tasks.</td></tr><tr><td data-l="Permission">Vibration<code>VIBRATE</code></td><td data-l="Why">Haptic feedback when you shoot and score. Can be turned off in Profile.</td></tr><tr><td data-l="Permission">Advertising id<code>AD_ID, ACCESS_ADSERVICES_AD_ID, ACCESS_ADSERVICES_ATTRIBUTION, ACCESS_ADSERVICES_TOPICS</code></td><td data-l="Why">Lets Google AdMob serve rewarded ads, including Android's Privacy Sandbox ad APIs.</td></tr><tr><td data-l="Permission">Basic phone state<code>READ_BASIC_PHONE_STATE</code></td><td data-l="Why">Added by Google's ads library to read basic state such as network type. It cannot see your phone number, calls or contacts.</td></tr><tr><td data-l="Permission">Google Play services settings<code>READ_GSERVICES</code></td><td data-l="Why">Lets Firebase and AdMob work with Google Play services.</td></tr></tbody></table></div></section>
 
   <section id="en-basis"><h2><em>Legal basis</em>Why we may use it</h2>
    <ul>
@@ -284,7 +300,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;padding-bottom:28px;col
    <p class="note">If you can no longer open the game, email <a href="mailto:bucketrushgames@gmail.com?subject=Data%20deletion%20request">bucketrushgames@gmail.com</a> with your nickname and country to request deletion. Requests are handled within 30 days.</p></section>
 
   <section id="en-kids"><h2><em>Children</em>Not directed at under-13s</h2>
-   <p>The game is not directed at children under 13 and does not knowingly collect their personal information. If you believe a child has shared information, write to us and we will delete the record.</p></section>
+   <p>The game is not directed at children under 13 and, in line with child privacy rules including the US COPPA, does not knowingly collect their personal information. If you believe a child has shared information, write to us and we will delete the record.</p></section>
 
   <section id="en-changes"><h2><em>Changes</em>Updates are announced here</h2>
    <p>We may update this policy from time to time. The current version is always on this page with the date at the top. If a change is significant we will also tell you in the game.</p></section>
