@@ -2,122 +2,310 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bucket Rush Gizlilik Politikası</title>
-<meta name="claude:search" content="Privacy policy for the mobile basketball game Basketball: Bucket Rush, in Turkish and English. It lists what the game stores (player name, avatar, country, scores, a sign-in id and the advertising id used by Google AdMob), why, how long, and how players delete their data from inside the game. A plain readable policy page with a language switch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bucket Rush gizlilik politikası</title>
+<meta name="claude:search" content="Privacy policy for the mobile basketball game Basketball: Bucket Rush, in Turkish and English. A dark arcade-styled page with a data map showing what stays on the phone, what goes to Firebase in Europe and what Google AdMob uses, followed by sections on legal basis, ads and consent, security, retention, user rights under GDPR and KVKK, and how to delete data in the game.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: plain, calm, legal-but-human
-   IDEA: a well-set printed notice pinned in a gym office
-   PICTURE: the policy text itself, with a small table of what data and why
-   COLOUR and TYPE: white page, ink black, basketball orange for links and the language switch; Rubik
-   LAYOUT: one reading column, language switch at top, sections with plain headings */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110e);--ink:light-dark(#1c140f,#f3ebe4);--mut:light-dark(#6b5a4e,#bfae9f);--line:light-dark(#eadfd5,#3a2c22);--or:#d9500a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE everyday, calm and plain: a legal page players can actually read
+   IDEA the game's own broadcast screens: dark glass panels, hairlines, orange for what matters
+   PICTURE a data map: three panels (your phone, Firebase in Europe, Google AdMob) holding the data each keeps, plus a strip of what is never collected
+   COLOUR night court #0b0e13, panel #12161d, ink #eef1f5, game orange #ff6a1a, green #3ecf8e for "never collected"
+   TYPE Barlow Condensed italic for headings (the game's titles), Rubik for text, Bungee only for the logo
+   LAYOUT laptop: header band with glow, summary + map full width, then sticky contents left and text right; phone: stacked, map panels one under another */
+:root{color-scheme:dark;--bg:#0b0e13;--pan:#12161d;--raise:#181d26;--hair:#252c37;--ink:#eef1f5;--mut:#9aa4b1;--or:#ff6a1a;--or2:#ffb03a;--ok:#3ecf8e;--fd:"Barlow Condensed",Rubik,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
-main{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) 20px 64px}
-h1{font-size:clamp(30px,6vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
-h2{font-size:20px;margin:32px 0 8px}
-p,li{max-width:68ch}.mut{color:var(--mut);font-size:15px}
-a{color:var(--or)}
-.sw{display:flex;gap:6px;margin-bottom:24px}
-.sw button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer}
-.sw button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
-button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
-th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
-th{font-weight:600}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--or2);text-underline-offset:3px}
+a:hover{color:#fff}
+b{font-weight:700}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+header{padding-top:clamp(20px,4vw,40px);padding-bottom:clamp(24px,4vw,44px);background:radial-gradient(70% 120% at 18% 0%,#3a1d0c 0%,#160d08 48%,var(--bg) 100%);border-bottom:1px solid var(--hair)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,4vw,36px)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Bungee,var(--fd);font-size:20px;line-height:1;color:var(--or)}
+.logo svg{flex:none}
+.sw{display:flex;padding:3px;border-radius:12px;background:#0b0e13cc;box-shadow:inset 0 0 0 1px var(--hair)}
+.sw button{font:700 15px/1 Rubik,sans-serif;min-height:40px;padding:0 16px;border:0;border-radius:9px;background:none;color:var(--mut);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--or);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+h1,h2,h3{font-family:var(--fd);font-style:italic;font-weight:800;line-height:1.05;letter-spacing:.005em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,64px);text-transform:uppercase}
+.lead{font-size:clamp(18px,2.2vw,21px);line-height:1.5;max-width:44ch;margin:14px 0 0;color:#dfe4ea}
+.meta{margin:12px 0 0;color:var(--mut);font-size:15px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(24px,3vw,36px)}
+.box{background:var(--pan);border-radius:14px;box-shadow:inset 0 0 0 1px var(--hair);padding:16px 16px 18px;display:flex;flex-direction:column}
+.box.dev{box-shadow:inset 0 0 0 1px var(--hair),inset 0 3px 0 var(--or)}
+.box.fb{box-shadow:inset 0 0 0 1px var(--hair),inset 0 3px 0 var(--or2)}
+.box.ad{box-shadow:inset 0 0 0 1px var(--hair),inset 0 3px 0 #7aa7ff}
+.bh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bh svg{flex:none}
+.bh h3{font-size:24px;text-transform:uppercase}
+.bh small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.chips li{font-size:14px;line-height:1.3;padding:6px 10px;border-radius:8px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--hair)}
+.box p{margin:12px 0 0;color:var(--mut);font-size:14px;line-height:1.45}
+.never{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:12px;padding:12px 16px;border-radius:14px;background:#0f1a16;box-shadow:inset 0 0 0 1px #1f3a30}
+.never strong{font-family:var(--fd);font-style:italic;font-size:20px;text-transform:uppercase;color:var(--ok);margin-right:4px}
+.never span{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#cfe9dd}
+.never span::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid var(--ok);background:linear-gradient(135deg,transparent 44%,var(--ok) 44% 56%,transparent 56%)}
+.body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-top:clamp(28px,4vw,48px);padding-bottom:64px}
+nav.toc{position:sticky;top:16px;align-self:start;font-size:15px}
+nav.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--hair)}
+nav.toc a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--mut);text-decoration:none;line-height:1.3}
+nav.toc a:hover{color:var(--ink);border-left-color:var(--or)}
+section{padding-bottom:8px;border-bottom:1px solid var(--hair);margin-bottom:28px}
+section:last-child{border-bottom:0}
+h2{font-size:clamp(26px,3.4vw,32px);margin-bottom:10px}
+h2 em{display:block;font-family:Rubik,sans-serif;font-style:normal;font-weight:500;font-size:14px;letter-spacing:0;color:var(--or2);margin-bottom:4px}
+p,li{max-width:68ch}
+article ul{padding-left:20px}
+article li{margin:4px 0}
+.scroll{overflow-x:auto;margin:10px 0 14px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--hair)}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--hair)}
+th{font-weight:700;color:var(--mut);font-size:14px;background:var(--pan)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 52px;min-height:44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:var(--or);font-family:var(--fd);font-style:italic;font-weight:800;font-size:22px;color:#fff}
+.note{background:var(--pan);border-radius:12px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--hair);font-size:15px}
+.rights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0;padding:0;list-style:none}
+.rights li{margin:0;padding:12px 14px;border-radius:12px;background:var(--pan);box-shadow:inset 0 0 0 1px var(--hair);font-size:15px;line-height:1.45}
+.rights b{display:block;font-family:var(--fd);font-style:italic;font-size:19px;text-transform:uppercase;color:var(--ink)}
+.mail{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--or);color:#fff;font-weight:700;text-decoration:none;margin-top:6px}
+.mail:hover{color:#fff;background:#ff7d33}
+footer{border-top:1px solid var(--hair);padding-top:20px;padding-bottom:28px;color:var(--mut);font-size:14px}
 [lang]:not(html)[hidden]{display:none}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}nav.toc{display:none}}
+@media(max-width:720px){.map{grid-template-columns:minmax(0,1fr)}.rights{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;gap:2px;padding:10px 14px;border-bottom:1px solid var(--hair)}.stack tr:last-child{border-bottom:0}.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px;font-weight:500}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<main>
-<div class="sw" role="group" aria-label="Dil / Language"><button id="bTr" aria-pressed="true">Türkçe</button><button id="bEn" aria-pressed="false">English</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="ball" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.5" fill="#ff6a1a"/><circle cx="16" cy="16" r="14.5" fill="none" stroke="#1c0f08" stroke-width="2"/><path d="M1.5 16h29M16 1.5v29M5.5 6c4 3 6 6.2 6 10s-2 7-6 10M26.5 6c-4 3-6 6.2-6 10s2 7 6 10" fill="none" stroke="#1c0f08" stroke-width="1.8"/></symbol>
+ <symbol id="phone" viewBox="0 0 40 40"><rect x="11" y="3" width="18" height="34" rx="4" fill="#181d26" stroke="#ff6a1a" stroke-width="2.4"/><rect x="14" y="8" width="12" height="21" rx="1.5" fill="#ff6a1a" opacity=".25"/><circle cx="20" cy="33" r="1.6" fill="#ff6a1a"/></symbol>
+ <symbol id="cloud" viewBox="0 0 40 40"><path d="M11 30h19a7 7 0 0 0 1-13.9A9.5 9.5 0 0 0 12.6 14 8 8 0 0 0 11 30z" fill="#181d26" stroke="#ffb03a" stroke-width="2.4" stroke-linejoin="round"/><text x="20.5" y="26.5" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="8.5" fill="#ffb03a">EU</text></symbol>
+ <symbol id="ad" viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="24" rx="5" fill="#181d26" stroke="#7aa7ff" stroke-width="2.4"/><path d="M17 15v10l9-5z" fill="#7aa7ff"/></symbol>
+</svg>
 
-<article lang="tr" id="tr">
-<h1>Basketball: Bucket Rush Gizlilik Politikası</h1>
-<p class="mut">Son güncelleme: 10 Aralık 2026</p>
-<p>Bu sayfa, Basketball: Bucket Rush oyununun (paket adı com.bucketrush.game) hangi bilgileri neden kullandığını anlatır. Oyunu oynamak için e-posta, telefon numarası veya gerçek adını vermen gerekmez.</p>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="./"><svg width="30" height="30" aria-hidden="true"><use href="#ball"/></svg>Bucket Rush</a>
+   <div class="sw" role="group" aria-label="Dil / Language"><button id="bTr" aria-pressed="true">Türkçe</button><button id="bEn" aria-pressed="false">English</button></div>
+  </div>
 
-<h2>Topladığımız bilgiler</h2>
-<table class="stack"><thead><tr><th>Bilgi</th><th>Neden</th><th>Nerede</th></tr></thead><tbody>
-<tr><td>Oyuncu adı, avatar, ülke</td><td>Dünya sıralamasında seni göstermek</td><td>Cihazında ve Google Firebase sunucusunda</td></tr>
-<tr><td>Skorların</td><td>Sıralama ve rekorlar</td><td>Cihazında ve Firebase'de</td></tr>
-<tr><td>Oyun içi ilerleme (coin, eşyalar, görevler)</td><td>Oyunun kaldığı yerden devam etmesi</td><td>Sadece cihazında</td></tr>
-<tr><td>Oturum kimliği (Google Play Games, Game Center veya anonim Firebase kimliği)</td><td>Skorun sana ait olduğunu doğrulamak, hileyi engellemek</td><td>Firebase Authentication</td></tr>
-<tr><td>Reklam kimliği ve cihaz bilgisi</td><td>İsteğe bağlı ödüllü reklamları göstermek</td><td>Google AdMob</td></tr>
-</tbody></table>
-<p>Oyun konumunu, kişilerini, fotoğraflarını veya mikrofonunu kullanmaz. Google AdMob, reklam göstermek ve dolandırıcılığı önlemek için IP adresinden yaklaşık konumu (ülke/şehir düzeyinde) çıkarabilir.</p>
-<p>Bildirimlere izin verirsen oyun, cihazında kurulan günlük hatırlatmalar gönderir. Bunlar için hiçbir bilgi sunucuya gitmez; Ayarlar'dan kapatabilirsin.</p>
+  <div lang="tr" id="hTr">
+   <h1>Gizlilik politikası</h1>
+   <p class="lead">Oynamak için hesap, e-posta ya da gerçek ad gerekmez. Sıralamada görünmen için takma adın, avatarın, ülken ve skorların saklanır; reklamlar yalnızca sen izlemeyi seçince oynar.</p>
+   <p class="meta">Basketball: Bucket Rush · com.bucketrush.game · Son güncelleme: 11 Aralık 2026</p>
+   <div class="map" aria-label="Hangi veri nerede">
+    <div class="box dev"><div class="bh"><svg width="40" height="40" aria-hidden="true"><use href="#phone"/></svg><div><h3>Telefonunda</h3><small>Sadece cihazında kalır</small></div></div>
+     <ul class="chips"><li>Coin ve eşyalar</li><li>Kariyer ilerlemesi</li><li>Görevler ve ödüller</li><li>İstatistikler</li><li>Ses, titreşim, dil</li><li>Bildirim tercihleri</li></ul>
+     <p>Oyunu silersen bunlar da silinir.</p></div>
+    <div class="box fb"><div class="bh"><svg width="40" height="40" aria-hidden="true"><use href="#cloud"/></svg><div><h3>Firebase</h3><small>Google sunucusu, Avrupa bölgesi</small></div></div>
+     <ul class="chips"><li>Takma ad</li><li>Avatar</li><li>Ülke</li><li>Skorlar ve lig puanı</li><li>Rastgele oyuncu kimliği</li></ul>
+     <p>Dünya sıralaması ve hile kontrolü için.</p></div>
+    <div class="box ad"><div class="bh"><svg width="40" height="40" aria-hidden="true"><use href="#ad"/></svg><div><h3>Google AdMob</h3><small>Ödüllü reklamlar</small></div></div>
+     <ul class="chips"><li>Reklam kimliği</li><li>Cihaz modeli ve sistem</li><li>IP'den yaklaşık konum</li><li>Reklam etkileşimi</li></ul>
+     <p>Yalnızca bir reklam izlemeyi seçtiğinde.</p></div>
+   </div>
+   <div class="never"><strong>Asla</strong><span>GPS konumu</span><span>Rehber</span><span>Fotoğraflar</span><span>Mikrofon</span><span>E-posta ve telefon</span><span>Gerçek ad</span><span>Analiz ve takip araçları</span></div>
+  </div>
 
-<h2>Üçüncü taraf hizmetler</h2>
-<ul>
-<li>Google Firebase (giriş ve skor tablosu): <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></li>
-<li>Google AdMob (ödüllü reklamlar): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
-<li>Google Play Games ve Apple Game Center (girişi seçersen)</li>
-</ul>
-<p>Reklamlar yalnızca sen bir ödül için izlemeyi seçtiğinde oynar. Bilgilerini satmayız.</p>
-<p>Avrupa Ekonomik Alanı, Birleşik Krallık veya İsviçre'deysen oyun ilk açılışta Google'ın izin formunu gösterir ve kişiselleştirilmiş reklamlara izin verip vermemeyi sen seçersin. Seçimini istediğin zaman Ayarlar → Reklam gizlilik ayarları'ndan değiştirebilirsin.</p>
+  <div lang="en" id="hEn" hidden>
+   <h1>Privacy policy</h1>
+   <p class="lead">You need no account, email or real name to play. Your nickname, avatar, country and scores are stored so you can appear on the leaderboards, and ads only play when you choose to watch one.</p>
+   <p class="meta">Basketball: Bucket Rush · com.bucketrush.game · Last updated: 11 December 2026</p>
+   <div class="map" aria-label="Which data goes where">
+    <div class="box dev"><div class="bh"><svg width="40" height="40" aria-hidden="true"><use href="#phone"/></svg><div><h3>On your phone</h3><small>Never leaves your device</small></div></div>
+     <ul class="chips"><li>Coins and items</li><li>Career progress</li><li>Missions and rewards</li><li>Stats</li><li>Sound, haptics, language</li><li>Notification choices</li></ul>
+     <p>Uninstalling the game removes all of it.</p></div>
+    <div class="box fb"><div class="bh"><svg width="40" height="40" aria-hidden="true"><use href="#cloud"/></svg><div><h3>Firebase</h3><small>Google servers, Europe region</small></div></div>
+     <ul class="chips"><li>Nickname</li><li>Avatar</li><li>Country</li><li>Scores and league points</li><li>Random player id</li></ul>
+     <p>For the world leaderboards and cheat checks.</p></div>
+    <div class="box ad"><div class="bh"><svg width="40" height="40" aria-hidden="true"><use href="#ad"/></svg><div><h3>Google AdMob</h3><small>Rewarded ads</small></div></div>
+     <ul class="chips"><li>Advertising id</li><li>Device model and OS</li><li>Approximate location from IP</li><li>Ad interactions</li></ul>
+     <p>Only when you choose to watch an ad.</p></div>
+   </div>
+   <div class="never"><strong>Never</strong><span>GPS location</span><span>Contacts</span><span>Photos</span><span>Microphone</span><span>Email and phone</span><span>Real name</span><span>Analytics or tracking tools</span></div>
+  </div>
+ </div>
+</header>
 
-<h2>Saklama süresi</h2>
-<p>Skorların ve oyuncu kaydın, sen silene kadar saklanır. Haftalık lig tabloları eski haftalar için yalnızca sıralama amacıyla tutulur.</p>
+<div class="band"><div class="wrap body">
+ <nav class="toc" aria-label="İçindekiler" id="toc"></nav>
 
-<h2>Verilerini silme</h2>
-<p>Oyunda <b>Profil → Tüm verilerimi sil</b>'e dokun. Bu işlem cihazındaki ilerlemeyi, sunucudaki tüm skorlarını, oyuncu kaydını ve giriş hesabını kalıcı olarak siler. Oyuna erişemiyorsan aşağıdaki adrese yazarak silme isteyebilirsin; isteğin 30 gün içinde yerine getirilir.</p>
+ <article lang="tr" id="tr">
+  <section id="tr-who"><h2><em>Veri sorumlusu</em>Oyunu bağımsız bir geliştirici yayınlıyor</h2>
+   <p>Basketball: Bucket Rush, Google Play'de <b>Bucket Rush Games</b> adıyla yayınlanan bağımsız bir geliştiricinin oyunudur. Bu politikadaki "biz", bu geliştiriciyi anlatır. Kişisel verilerin için veri sorumlusu biziz; sorularını <a href="mailto:bucketrushgames@gmail.com">bucketrushgames@gmail.com</a> adresine yazabilirsin.</p></section>
 
-<h2>Çocuklar</h2>
-<p>Oyun 13 yaşından küçük çocuklara yönelik değildir ve bilerek onlardan bilgi toplamaz.</p>
+  <section id="tr-what"><h2><em>Toplanan bilgiler</em>Sadece oyunun çalışması için gerekenler</h2>
+   <div class="scroll"><table class="stack"><thead><tr><th>Bilgi</th><th>Neden</th><th>Nerede</th></tr></thead><tbody>
+    <tr><td data-l="Bilgi">Takma ad, avatar, ülke</td><td data-l="Neden">Sıralamada seni göstermek</td><td data-l="Nerede">Cihazın ve Firebase</td></tr>
+    <tr><td data-l="Bilgi">Skorlar, haftalık lig puanı</td><td data-l="Neden">Sıralama, rekorlar, lig</td><td data-l="Nerede">Cihazın ve Firebase</td></tr>
+    <tr><td data-l="Bilgi">Oyun içi ilerleme (coin, eşyalar, görevler, istatistikler)</td><td data-l="Neden">Kaldığın yerden devam etmen</td><td data-l="Nerede">Sadece cihazın</td></tr>
+    <tr><td data-l="Bilgi">Oyuncu kimliği (anonim Firebase kimliği; girersen Google Play Games veya Game Center kimliği)</td><td data-l="Neden">Skorun sana ait olduğunu doğrulamak, hileyi engellemek</td><td data-l="Nerede">Firebase Authentication</td></tr>
+    <tr><td data-l="Bilgi">Reklam kimliği, cihaz bilgisi, IP adresi</td><td data-l="Neden">İsteğe bağlı ödüllü reklamlar, reklam dolandırıcılığını önlemek</td><td data-l="Nerede">Google AdMob</td></tr>
+   </tbody></table></div>
+   <p>Takma adın, avatarın ve ülken herkese açık sıralamalarda diğer oyunculara görünür. Gerçek adını takma ad olarak kullanmamanı öneririz.</p>
+   <p>Oyunda analiz, takip ya da çökme raporu aracı yoktur. Oyun konumunu, rehberini, fotoğraflarını veya mikrofonunu kullanmaz. Duyurucu sesi için cihazının kendi metin okuma özelliği kullanılabilir; bunun için hiçbir veri bize gelmez.</p></section>
 
-<h2>İletişim</h2>
-<p>Sorular ve silme istekleri için: <a class="contact" href="mailto:bucketrushgames@gmail.com">bucketrushgames@gmail.com</a></p>
-</article>
+  <section id="tr-basis"><h2><em>Hukuki dayanak</em>Neden işleyebiliyoruz</h2>
+   <ul>
+    <li><b>Sözleşmenin ifası:</b> oyunu, sıralamaları ve ligleri sana sunmak için takma ad, avatar, ülke ve skorlar.</li>
+    <li><b>Meşru menfaat:</b> hileyi önlemek ve hizmeti güvenli tutmak için oyuncu kimliği ve skor kontrolleri.</li>
+    <li><b>Açık rıza:</b> Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de kişiselleştirilmiş reklamlar ve cihaza reklam bilgisi yazılması. Rızanı istediğin zaman geri çekebilirsin.</li>
+   </ul>
+   <p>Türkiye'deki oyuncular için bu politika 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki aydınlatma yükümlülüğünü de karşılar.</p></section>
 
-<article lang="en" id="en" hidden>
-<h1>Basketball: Bucket Rush Privacy Policy</h1>
-<p class="mut">Last updated: 10 December 2026</p>
-<p>This page explains what information the game Basketball: Bucket Rush (package com.bucketrush.game) uses and why. You do not need to give an email address, phone number or real name to play.</p>
+  <section id="tr-ads"><h2><em>Reklamlar ve rıza</em>Reklamı sen seçersin</h2>
+   <p>Oyunda zorunlu reklam yoktur. Bir reklam yalnızca 2 kat coin ya da devam hakkı gibi bir ödül için izlemeyi seçtiğinde oynar. Reklamları Google AdMob gösterir.</p>
+   <p>Avrupa Ekonomik Alanı, Birleşik Krallık veya İsviçre'deysen oyun ilk açılışta Google'ın izin formunu gösterir. <b>Kabul et</b>, <b>Kabul etme</b> veya <b>Seçenekleri yönet</b> diyebilirsin. Kabul etmezsen yine reklam izleyebilirsin, ancak bunlar kişiselleştirilmemiş reklamlar olur. Seçimini Profil → <b>Reklam gizlilik ayarları</b>'ndan değiştirebilirsin.</p>
+   <p>Reklam kimliğini telefonunun ayarlarından sıfırlayabilir veya silebilirsin (Android: Ayarlar → Gizlilik → Reklamlar).</p></section>
 
-<h2>What we collect</h2>
-<table class="stack"><thead><tr><th>Information</th><th>Why</th><th>Where</th></tr></thead><tbody>
-<tr><td>Player name, avatar, country</td><td>Show you on the world leaderboard</td><td>Your device and Google Firebase</td></tr>
-<tr><td>Your scores</td><td>Leaderboards and records</td><td>Your device and Firebase</td></tr>
-<tr><td>In-game progress (coins, items, missions)</td><td>Let you continue where you left off</td><td>Your device only</td></tr>
-<tr><td>Sign-in id (Google Play Games, Game Center or an anonymous Firebase id)</td><td>Prove a score is yours and prevent cheating</td><td>Firebase Authentication</td></tr>
-<tr><td>Advertising id and device information</td><td>Show optional rewarded ads</td><td>Google AdMob</td></tr>
-</tbody></table>
-<p>The game does not use your location, contacts, photos or microphone. Google AdMob may infer an approximate location (country or city level) from your IP address to serve ads and prevent fraud.</p>
-<p>If you allow notifications, the game sends daily reminders scheduled on your device. No information is sent to a server for them, and you can turn them off in Settings.</p>
+  <section id="tr-share"><h2><em>Üçüncü taraflar</em>Bilgilerini satmayız</h2>
+   <p>Bilgilerini kimseye satmayız ve reklamcılara kendimiz aktarmayız. Oyun yalnızca şu hizmetleri kullanır:</p>
+   <ul>
+    <li>Google Firebase: giriş ve sıralamalar (<a href="https://firebase.google.com/support/privacy">gizlilik</a>)</li>
+    <li>Google AdMob: ödüllü reklamlar (<a href="https://policies.google.com/privacy">gizlilik</a>, <a href="https://policies.google.com/technologies/partner-sites">Google verileri nasıl kullanır</a>)</li>
+    <li>Google Play Games ve Apple Game Center: yalnızca onlarla giriş yaparsan</li>
+   </ul>
+   <p>Yasal bir zorunluluk olursa (örneğin mahkeme kararı) bilgileri yetkili makamlarla paylaşabiliriz.</p></section>
 
-<h2>Third-party services</h2>
-<ul>
-<li>Google Firebase (sign-in and leaderboards): <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></li>
-<li>Google AdMob (rewarded ads): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
-<li>Google Play Games and Apple Game Center (if you sign in with them)</li>
-</ul>
-<p>Ads only play when you choose to watch one for a reward. We do not sell your information.</p>
-<p>If you are in the European Economic Area, the UK or Switzerland, the game shows Google's consent form on first launch so you can choose whether to allow personalised ads. You can change your choice at any time in Settings → Ad privacy settings.</p>
+  <section id="tr-where"><h2><em>Saklama yeri ve güvenlik</em>Veriler Avrupa'da, kurallarla korunuyor</h2>
+   <p>Sıralama verileri Google Cloud Firestore'un Avrupa (eur3) bölgesinde tutulur. Google, hizmetlerini sağlarken verileri başka ülkelerdeki sunucularında da işleyebilir; bu aktarımlar Google'ın standart sözleşme maddeleri gibi güvenceleriyle yapılır. Türkiye'den oynuyorsan bu, KVKK kapsamında yurt dışına aktarım anlamına gelir.</p>
+   <ul>
+    <li>Oyun ile sunucu arasındaki tüm bağlantılar şifrelidir (HTTPS).</li>
+    <li>Sunucu kuralları, her oyuncunun yalnızca kendi skorunu yazmasına izin verir ve geçersiz skorları reddeder.</li>
+    <li>Şifre ya da ödeme bilgisi istemeyiz ve saklamayız.</li>
+   </ul></section>
 
-<h2>How long we keep it</h2>
-<p>Your scores and player record are kept until you delete them. Weekly league tables for past weeks are kept for ranking only.</p>
+  <section id="tr-keep"><h2><em>Saklama süresi</em>Sen silene kadar</h2>
+   <p>Oyuncu kaydın ve skorların, sen silene kadar saklanır. Geçmiş haftaların lig tabloları yalnızca sıralama amacıyla tutulur ve hesabını sildiğinde senin satırların da silinir. Cihazındaki ilerleme, oyunu kaldırdığında silinir. AdMob'un reklam verilerini ne kadar sakladığı Google'ın politikalarına bağlıdır.</p></section>
 
-<h2>Deleting your data</h2>
-<p>In the game, tap <b>Profile → Delete all my data</b>. This permanently deletes your progress on the device, all your scores on the server, your player record and your sign-in account. If you can no longer open the game, write to the address below to request deletion; requests are handled within 30 days.</p>
+  <section id="tr-rights"><h2><em>Hakların</em>Verilerin üzerinde söz sahibisin</h2>
+   <ul class="rights">
+    <li><b>Erişim</b>Hakkında hangi bilgileri tuttuğumuzu öğrenebilirsin.</li>
+    <li><b>Düzeltme</b>Takma adını, avatarını ve ülkeni Profil'den dilediğin an değiştirebilirsin.</li>
+    <li><b>Silme</b>Tüm verilerini oyunun içinden tek dokunuşla silebilirsin.</li>
+    <li><b>İtiraz ve rızayı geri çekme</b>Kişiselleştirilmiş reklamlara verdiğin izni geri alabilirsin.</li>
+    <li><b>Taşınabilirlik</b>Sunucudaki verilerinin bir kopyasını isteyebilirsin.</li>
+    <li><b>Şikâyet</b>Türkiye'de Kişisel Verileri Koruma Kurulu'na, AB'de kendi ülkendeki veri koruma otoritesine başvurabilirsin.</li>
+   </ul>
+   <p>Bu haklar için bize yazabilirsin; isteğine en geç 30 gün içinde yanıt veririz.</p></section>
 
-<h2>Children</h2>
-<p>The game is not directed at children under 13 and does not knowingly collect their information.</p>
+  <section id="tr-delete"><h2><em>Verilerini silme</em>Oyunun içinden, hemen</h2>
+   <ol class="steps"><li>Sol üstte adına dokunarak <b>Profil</b>'i aç.</li><li>En alttaki <b>Tüm verilerimi sil</b>'e dokun ve onayla.</li><li>Cihazındaki ilerleme, sunucudaki tüm skorların, oyuncu kaydın ve giriş hesabın kalıcı olarak silinir.</li></ol>
+   <p class="note">Oyuna artık erişemiyorsan <a href="mailto:bucketrushgames@gmail.com?subject=Veri%20silme%20iste%C4%9Fi">bucketrushgames@gmail.com</a> adresine takma adını ve ülkeni yazarak silme isteyebilirsin. İstekler 30 gün içinde yerine getirilir.</p></section>
 
-<h2>Contact</h2>
-<p>Questions and deletion requests: <a class="contact" href="mailto:bucketrushgames@gmail.com">bucketrushgames@gmail.com</a></p>
-</article>
-</main>
+  <section id="tr-kids"><h2><em>Çocuklar</em>13 yaş altına yönelik değil</h2>
+   <p>Oyun 13 yaşından küçük çocuklara yönelik değildir ve bilerek onlardan kişisel bilgi toplamaz. Bir çocuğun bilgi paylaştığını düşünüyorsan bize yaz, kaydı sileriz.</p></section>
+
+  <section id="tr-changes"><h2><em>Değişiklikler</em>Güncellemeleri burada duyururuz</h2>
+   <p>Bu politikayı zaman zaman güncelleyebiliriz. Güncel hali her zaman bu sayfadadır ve en üstteki tarih değişir. Önemli bir değişiklik olursa oyunun içinde de haber veririz.</p></section>
+
+  <section id="tr-contact"><h2><em>İletişim</em>Soruların için yaz</h2>
+   <p>Gizlilik soruları, veri istekleri ve silme talepleri için:</p>
+   <a class="mail" href="mailto:bucketrushgames@gmail.com">bucketrushgames@gmail.com</a></section>
+ </article>
+
+ <article lang="en" id="en" hidden>
+  <section id="en-who"><h2><em>Who we are</em>An independent developer makes this game</h2>
+   <p>Basketball: Bucket Rush is a game by an independent developer published on Google Play as <b>Bucket Rush Games</b>. "We" in this policy means that developer. We are the controller of your personal data; you can reach us at <a href="mailto:bucketrushgames@gmail.com">bucketrushgames@gmail.com</a>.</p></section>
+
+  <section id="en-what"><h2><em>What we collect</em>Only what the game needs to work</h2>
+   <div class="scroll"><table class="stack"><thead><tr><th>Information</th><th>Why</th><th>Where</th></tr></thead><tbody>
+    <tr><td data-l="Information">Nickname, avatar, country</td><td data-l="Why">Show you on the leaderboards</td><td data-l="Where">Your device and Firebase</td></tr>
+    <tr><td data-l="Information">Scores, weekly league points</td><td data-l="Why">Leaderboards, records, leagues</td><td data-l="Where">Your device and Firebase</td></tr>
+    <tr><td data-l="Information">In-game progress (coins, items, missions, stats)</td><td data-l="Why">Let you continue where you left off</td><td data-l="Where">Your device only</td></tr>
+    <tr><td data-l="Information">Player id (an anonymous Firebase id; a Google Play Games or Game Center id if you sign in with them)</td><td data-l="Why">Prove a score is yours and prevent cheating</td><td data-l="Where">Firebase Authentication</td></tr>
+    <tr><td data-l="Information">Advertising id, device information, IP address</td><td data-l="Why">Optional rewarded ads and ad fraud prevention</td><td data-l="Where">Google AdMob</td></tr>
+   </tbody></table></div>
+   <p>Your nickname, avatar and country are visible to other players on the public leaderboards. We suggest you do not use your real name as a nickname.</p>
+   <p>The game contains no analytics, tracking or crash reporting tools. It does not use your location, contacts, photos or microphone. The announcer may use your device's built-in text-to-speech; no data reaches us for that.</p></section>
+
+  <section id="en-basis"><h2><em>Legal basis</em>Why we may use it</h2>
+   <ul>
+    <li><b>Performance of a contract:</b> nickname, avatar, country and scores, to provide the game, leaderboards and leagues.</li>
+    <li><b>Legitimate interest:</b> the player id and score checks, to prevent cheating and keep the service secure.</li>
+    <li><b>Consent:</b> personalised ads and storing ad information on your device in the European Economic Area, the UK and Switzerland. You can withdraw consent at any time.</li>
+   </ul>
+   <p>For players in Türkiye this policy also serves as the information notice required by Law No. 6698 on the Protection of Personal Data (KVKK).</p></section>
+
+  <section id="en-ads"><h2><em>Ads and consent</em>You choose when an ad plays</h2>
+   <p>The game has no forced ads. An ad only plays when you choose to watch one for a reward such as double coins or a second chance. Ads are served by Google AdMob.</p>
+   <p>If you are in the European Economic Area, the UK or Switzerland, the game shows Google's consent form on first launch. You can choose <b>Consent</b>, <b>Do not consent</b> or <b>Manage options</b>. If you do not consent you can still watch ads, but they will be non-personalised. You can change your choice in Profile → <b>Ad privacy settings</b>.</p>
+   <p>You can reset or delete your advertising id in your phone's settings (Android: Settings → Privacy → Ads).</p></section>
+
+  <section id="en-share"><h2><em>Third parties</em>We do not sell your information</h2>
+   <p>We do not sell your information and do not pass it to advertisers ourselves. The game only uses these services:</p>
+   <ul>
+    <li>Google Firebase: sign-in and leaderboards (<a href="https://firebase.google.com/support/privacy">privacy</a>)</li>
+    <li>Google AdMob: rewarded ads (<a href="https://policies.google.com/privacy">privacy</a>, <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a>)</li>
+    <li>Google Play Games and Apple Game Center: only if you sign in with them</li>
+   </ul>
+   <p>We may share information with authorities if the law requires it, for example under a court order.</p></section>
+
+  <section id="en-where"><h2><em>Storage and security</em>Data lives in Europe, guarded by rules</h2>
+   <p>Leaderboard data is stored in Google Cloud Firestore's Europe (eur3) region. To provide its services Google may also process data on servers in other countries; such transfers rely on safeguards such as Google's standard contractual clauses.</p>
+   <ul>
+    <li>All connections between the game and the server are encrypted (HTTPS).</li>
+    <li>Server rules let each player write only their own score and reject invalid scores.</li>
+    <li>We never ask for or store passwords or payment details.</li>
+   </ul></section>
+
+  <section id="en-keep"><h2><em>Retention</em>Until you delete it</h2>
+   <p>Your player record and scores are kept until you delete them. League tables for past weeks are kept for ranking only, and your rows go when you delete your account. Progress on your device is removed when you uninstall the game. How long AdMob keeps ad data is set by Google's policies.</p></section>
+
+  <section id="en-rights"><h2><em>Your rights</em>You stay in control of your data</h2>
+   <ul class="rights">
+    <li><b>Access</b>Ask us what information we hold about you.</li>
+    <li><b>Correction</b>Change your nickname, avatar and country in Profile at any time.</li>
+    <li><b>Deletion</b>Delete all your data from inside the game with one tap.</li>
+    <li><b>Objection and withdrawal</b>Withdraw your consent to personalised ads.</li>
+    <li><b>Portability</b>Ask for a copy of your data held on the server.</li>
+    <li><b>Complaint</b>Contact the Personal Data Protection Authority in Türkiye, or your data protection authority in the EU.</li>
+   </ul>
+   <p>Write to us to use these rights; we reply within 30 days at the latest.</p></section>
+
+  <section id="en-delete"><h2><em>Deleting your data</em>From inside the game, right away</h2>
+   <ol class="steps"><li>Tap your name at the top left to open <b>Profile</b>.</li><li>Tap <b>Delete all my data</b> at the bottom and confirm.</li><li>Your progress on the device, all your scores on the server, your player record and your sign-in account are permanently deleted.</li></ol>
+   <p class="note">If you can no longer open the game, email <a href="mailto:bucketrushgames@gmail.com?subject=Data%20deletion%20request">bucketrushgames@gmail.com</a> with your nickname and country to request deletion. Requests are handled within 30 days.</p></section>
+
+  <section id="en-kids"><h2><em>Children</em>Not directed at under-13s</h2>
+   <p>The game is not directed at children under 13 and does not knowingly collect their personal information. If you believe a child has shared information, write to us and we will delete the record.</p></section>
+
+  <section id="en-changes"><h2><em>Changes</em>Updates are announced here</h2>
+   <p>We may update this policy from time to time. The current version is always on this page with the date at the top. If a change is significant we will also tell you in the game.</p></section>
+
+  <section id="en-contact"><h2><em>Contact</em>Write to us with questions</h2>
+   <p>For privacy questions, data requests and deletion:</p>
+   <a class="mail" href="mailto:bucketrushgames@gmail.com">bucketrushgames@gmail.com</a></section>
+ </article>
+</div></div>
+
+<footer class="band"><div class="wrap">© 2026 Bucket Rush Games · <a href="./">bucketrushgames.github.io</a></div></footer>
+
 <script>
 {
-  const set = l => { for (const x of ['tr', 'en']) { document.getElementById(x).hidden = x !== l; document.getElementById('b' + (x === 'tr' ? 'Tr' : 'En')).setAttribute('aria-pressed', x === l) } document.documentElement.lang = l };
+  const toc = document.getElementById('toc');
+  const build = l => { toc.innerHTML = '<ol>' + [...document.querySelectorAll('#' + l + ' section')].map(s => '<li><a href="#' + s.id + '">' + s.querySelector('h2 em').textContent + '</a></li>').join('') + '</ol>'; toc.setAttribute('aria-label', l === 'tr' ? 'İçindekiler' : 'Contents') };
+  const set = l => {
+    for (const x of ['tr', 'en']) { const on = x === l; document.getElementById(x).hidden = !on; document.getElementById('h' + (x === 'tr' ? 'Tr' : 'En')).hidden = !on; document.getElementById(x === 'tr' ? 'bTr' : 'bEn').setAttribute('aria-pressed', on) }
+    document.documentElement.lang = l; document.title = l === 'tr' ? 'Bucket Rush gizlilik politikası' : 'Bucket Rush privacy policy'; build(l);
+  };
   document.getElementById('bTr').onclick = () => set('tr');
   document.getElementById('bEn').onclick = () => set('en');
-  if (!(navigator.language || '').toLowerCase().startsWith('tr')) set('en');
+  const q = new URLSearchParams(location.search).get('lang');
+  set(q === 'en' || q === 'tr' ? q : (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en');
 }
 </script>
 </body>
