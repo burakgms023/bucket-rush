@@ -68,9 +68,9 @@ export const TRAILS = [
 
 // Hoop movement + aim help per difficulty. Hoop only moves left-right.
 export const DIFF = {
-  easy: { ax: 0, w: 0, vary: 0, assist: 0.8, pre: 1, xp: 1 },
-  medium: { ax: 0.9, w: 0.55, vary: 0, assist: 0.74, pre: 0.7, xp: 1.5 },
-  hard: { ax: 1.35, w: 1.05, vary: 0.45, assist: 0.66, pre: 0.45, xp: 2.2 },
+  easy: { ax: 0, w: 0, vary: 0, assist: 0.9, pre: 1, xp: 1 },
+  medium: { ax: 0.8, w: 0.5, vary: 0, assist: 0.88, pre: 0.7, xp: 1.5 },
+  hard: { ax: 1.1, w: 0.8, vary: 0.35, assist: 0.86, pre: 0.45, xp: 2.2 },
 };
 
 // ---- Career: 3 tours x 10 levels, generated from a hand-tuned curve ----
@@ -80,8 +80,8 @@ const TOURS = [
   { id: 3, name: N('Şampiyonluk Turu', 'Championship Tour'), short: N('Şampiyonluk', 'Champions'), scene: 'arena' },
 ];
 const GOALS = [
-  // [type, target at tour 1 level 1, growth per level]
-  ['score', 14, 2.2], ['makes', 7, 0.9], ['threes', 3, 0.45], ['swish', 2, 0.35], ['streak', 4, 0.45],
+  // [type, target at tour 1 level 1, growth per level]; ~20 shots fit in 45 s, a typical player takes ~16 and makes 55-65%
+  ['score', 10, 0.8], ['makes', 6, 0.25], ['threes', 3, 0.2], ['swish', 2, 0.2], ['streak', 3, 0.15],
 ];
 export const GOAL_TEXT = {
   score: N(n => `${n} sayı yap`, n => `Score ${n} points`), makes: N(n => `${n} isabet yap`, n => `Make ${n} shots`), threes: N(n => `${n} üçlük at`, n => `Hit ${n} threes`),
@@ -91,17 +91,19 @@ export const CAREER = [];
 TOURS.forEach((tour, ti) => {
   for (let i = 0; i < 10; i++) {
     const n = ti * 10 + i;
-    const [type, base, grow] = GOALS[(i + ti) % GOALS.length];
+    const ax = ti === 0 ? (i < 5 ? 0 : 0.4 + i * 0.03) : ti === 1 ? 0.5 + i * 0.03 : 0.6 + i * 0.04; // a fast hoop slides out from under the ball, so it stays slow
+    let [type] = GOALS[(i + ti) % GOALS.length];
+    if (type === 'swish' && ax) type = 'makes'; // a sliding hoop nearly always clips the rim, so swish goals only on still hoops
+    const [, base, grow] = GOALS.find(g => g[0] === type);
     const target = Math.round(base + grow * (i + ti * 6));
     const boss = i === 9;
-    const ax = ti === 0 ? (i < 5 ? 0 : 0.5 + i * 0.05) : ti === 1 ? 0.6 + i * 0.05 : 0.9 + i * 0.05;
     CAREER.push({
       n, tour: tour.id, tourName: tour.name, scene: tour.scene, boss,
       time: boss ? 60 : 45,
       zone: type === 'threes' ? 3 : 'choice',
-      ax: Math.min(1.4, ax), w: ax ? 0.45 + ti * 0.2 + i * 0.02 : 0, vary: ti === 2 ? 0.35 : 0,
-      assist: 0.8 - ti * 0.06, pre: Math.max(0.45, 1 - ti * 0.25),
-      goal: { type: boss ? 'score' : type, stars: boss ? [Math.round(30 + ti * 14), Math.round(40 + ti * 16), Math.round(52 + ti * 18)] : [target, Math.ceil(target * 1.3), Math.ceil(target * 1.65)] },
+      ax: Math.min(1, ax), w: ax ? 0.4 + ti * 0.08 + i * 0.01 : 0, vary: ti === 2 ? 0.25 : 0,
+      assist: 0.9, pre: Math.max(0.45, 1 - ti * 0.25),
+      goal: { type: boss ? 'score' : type, stars: boss ? [20 + ti * 5, 27 + ti * 7, 34 + ti * 9] : [target, Math.ceil(target * 1.25), Math.ceil(target * 1.5)] },
     });
   }
 });

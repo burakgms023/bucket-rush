@@ -8,7 +8,7 @@ import { SKIN, MONEY_BALL, HOOPS } from './content.js';
 import { t as tr } from './i18n.js';
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const G = 9.81, RIM_R = 0.23, BALL_R = 0.12, TUBE = 0.02, THETA = 56 * Math.PI / 180, REL_Y = 1.15, BOARD_Z = -0.38;
+const G = 9.81, RIM_R = 0.23, BALL_R = 0.12, TUBE = 0.02, REL_Y = 1.15, BOARD_Z = -0.38;
 const RACK_ANGLES = [-1.15, -0.6, 0, 0.6, 1.15];
 
 let cv, cx, W = 0, H = 0, DPR = 1, F = 600, HZ = 300;
@@ -18,7 +18,7 @@ function proj(x, y, z) { const rx = x - cam.x, rz = z - cam.z, s = Math.sin(cam.
 const hoop = { x: 0, y: 3.05, z: 0, net: 0 };
 const ball = { x: 0, y: REL_Y, z: 4.5, vx: 0, vy: 0, vz: 0, rot: 0, spin: 0, state: 'ready', t: 0, rim: false, made: false, pts: 2, money: false };
 export const S = { active: false, playing: false, paused: false, time: 60, score: 0, streak: 0, bestStreak: 0, made: 0, shots: 0, threes: 0, swishes: 0, zone: 2, clock: 0, ending: false, rack: 0, rackBall: 0, waitRevive: false, revived: false };
-let cfg = { mode: 'menu', time: 60, zone: 'choice', ax: 0, w: 0, vary: 0, assist: .8, pre: 1 };
+let cfg = { mode: 'menu', time: 60, zone: 'choice', ax: 0, w: 0, vary: 0, assist: .9, pre: 1 };
 let skin = { scene: null, ball: null, trail: 'none', hoop: HOOPS[0] };
 let banners = [];
 export function setBanners(b) { banners = b }
@@ -28,9 +28,9 @@ export const on = (ev, fn) => ((L[ev] = L[ev] || []).push(fn));
 const emit = (ev, d) => (L[ev] || []).forEach(f => f(d));
 
 export function setSkins(s) { Object.assign(skin, s); flakes = [] }
-export function setIdle(c) { cfg = Object.assign({ mode: 'menu', time: 60, zone: 'choice', ax: 0, w: 0, vary: 0, assist: .8, pre: 1 }, c); S.active = false; S.playing = false; S.zone = 2; newSpot() }
+export function setIdle(c) { cfg = Object.assign({ mode: 'menu', time: 60, zone: 'choice', ax: 0, w: 0, vary: 0, assist: .9, pre: 1 }, c); S.active = false; S.playing = false; S.zone = 2; newSpot() }
 export function startSession(c) {
-  cfg = Object.assign({ time: 60, zone: 'choice', ax: 0, w: 0, vary: 0, assist: .8, pre: 1 }, c);
+  cfg = Object.assign({ time: 60, zone: 'choice', ax: 0, w: 0, vary: 0, assist: .9, pre: 1 }, c);
   Object.assign(S, { active: true, playing: false, paused: false, time: cfg.time || 0, score: 0, streak: 0, bestStreak: 0, made: 0, shots: 0, threes: 0, swishes: 0, clock: 0, ending: false, rack: 0, rackBall: 0, waitRevive: false, revived: false });
   if (cfg.zone !== 'choice') S.zone = cfg.zone === 3 ? 3 : 2;
   pops = []; trailPts = []; fx = []; newSpot();
@@ -54,19 +54,24 @@ function newSpot() {
   Object.assign(ball, { x: spot.x, y: REL_Y, z: spot.z, vx: 0, vy: 0, vz: 0, state: 'ready', t: 0, rim: false, made: false, thru: false, pts: cfg.mode === 'money' ? 3 : S.zone, money, spin: 0, stuck: 0 });
   trailPts = [];
 }
-function moveHoop(t) {
+function hoopX(t) {
   let { ax, w, vary } = cfg;
-  if (cfg.mode === 'sudden' || cfg.mode === 'overtime') { const lv = Math.floor(S.made / 5); ax = Math.min(1.4, (ax || 0) + lv * .25); w = Math.min(1.6, (w || .4) + lv * .12) }
-  hoop.y = 3.05; hoop.x = ax ? ax * Math.sin(w * t + (vary ? vary * Math.sin(.8 * t) : 0)) : 0;
+  if (cfg.mode === 'sudden' || cfg.mode === 'overtime') { const lv = Math.floor(S.made / 5); ax = Math.min(1.1, (ax || 0) + lv * .2); w = Math.min(1, (w || .4) + lv * .1) }
+  return ax ? ax * Math.sin(w * t + (vary ? vary * Math.sin(.8 * t) : 0)) : 0;
 }
+function moveHoop(t) { hoop.y = 3.05; hoop.x = hoopX(t) }
 
 function calcShot(dx, dy) {
   const p = Math.min(dy / (H * .6), 1.2);
   const vRaw = 4.5 + p * 8, bRaw = cam.a + Math.max(-.6, Math.min(.6, Math.atan2(dx, dy) * .6));
-  const D = Math.hypot(hoop.x - ball.x, hoop.z - ball.z), h = hoop.y + .2 - REL_Y, den = 2 * Math.cos(THETA) ** 2 * (D * Math.tan(THETA) - h);
-  const vI = den > 0 ? Math.sqrt(G * D * D / den) : vRaw, bI = Math.atan2(hoop.x - ball.x, ball.z - hoop.z);
-  const v = vI + (vRaw - vI) * (1 - cfg.assist), b = bI + (bRaw - bI) * (1 - cfg.assist), vh = v * Math.cos(THETA);
-  return { vx: vh * Math.sin(b), vz: -vh * Math.cos(b), vy: v * Math.sin(THETA) }
+  // ideal arc drops through the rim centre at 45°: launch angle from tanθ = 2h/D + tan45°. A flatter arc hit the back rim every time, so swishes never counted.
+  // assist aims where a moving hoop will be when the ball gets there (two passes settle the flight time)
+  const h = hoop.y - REL_Y; let hx = hoop.x, D, th, vI;
+  for (let i = 0; i < 3; i++) { D = Math.hypot(hx - ball.x, hoop.z - ball.z); th = Math.atan(2 * h / D + 1); vI = Math.sqrt(G * D * D / (2 * Math.cos(th) ** 2 * (D + h))); if (i < 2) hx = hoopX(S.clock + D / (vI * Math.cos(th))) }
+  const bI = Math.atan2(hx - ball.x, ball.z - hoop.z);
+  const miss = (1 - cfg.assist) * Math.min(1, 4.5 / D); // long shots get more help, so threes are not twice as hard as twos
+  const v = vI + (vRaw - vI) * miss, b = bI + (bRaw - bI) * miss, vh = v * Math.cos(th);
+  return { vx: vh * Math.sin(b), vz: -vh * Math.cos(b), vy: v * Math.sin(th) }
 }
 function shoot(dx, dy) {
   ball.y = REL_Y; Object.assign(ball, calcShot(dx, dy));
@@ -80,7 +85,7 @@ function physics(dt) {
   if (dist < BALL_R + TUBE) {
     const nx = ddx / dist, ny = ddy / dist, nz = ddz / dist, pen = BALL_R + TUBE - dist; b.x += nx * pen; b.y += ny * pen; b.z += nz * pen;
     const vn = b.vx * nx + b.vy * ny + b.vz * nz;
-    if (vn < 0) { b.vx -= 1.25 * vn * nx; b.vy -= 1.25 * vn * ny; b.vz -= 1.25 * vn * nz; b.vx *= .7; b.vz *= .7; if (-vn > .6) { b.rim = true; snd.rim(-vn) } }
+    if (vn < 0) { b.vx -= 1.25 * vn * nx; b.vy -= 1.25 * vn * ny; b.vz -= 1.25 * vn * nz; b.vx *= .7; b.vz *= .7; if (-vn > .6) snd.rim(-vn); if (-vn > 1.5) b.rim = true } // a soft graze still counts as a swish
   }
   if (b.z - BALL_R < BOARD_Z && b.z > BOARD_Z - .3 && Math.abs(b.x - hoop.x) < .9 + BALL_R && b.y > hoop.y - .15 - BALL_R && b.y < hoop.y + .9 + BALL_R) {
     b.z = BOARD_Z + BALL_R; // always push out of the glass, even when wedged against the back rim

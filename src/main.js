@@ -20,6 +20,7 @@ import { BALLS, SCENES, TRAILS, HOOPS, CAREER, TOURS_LIST, DIFF, GOAL_TEXT, LOGI
 import { initBackend, submitScore, topScores, backendKind, account, accountName, deleteServerData } from './backend/index.js';
 import { initAds, showRewarded as rewarded, toggleTestAds, adPrivacyNeeded, showPrivacyOptions } from './ads.js';
 import { scheduleDaily, wireNotifications } from './notify.js';
+import { forceUpdate } from './update.js';
 import { settings, sfx, haptic, snd, say, preloadVoice, preloadSfx } from './audio.js';
 import { t, L, up, num, lang, langPref, setLang, applyStatic } from './i18n.js';
 import { AVATARS, avatarSVG, flag, COUNTRIES, countryName, guessCountry } from './avatars.js';
@@ -315,10 +316,10 @@ function startMode(mode, level) {
   let cfg, scene = St.eqScene(), goal = '';
   if (mode === 'classic') cfg = { mode, time: 60, zone: 'choice', ...d };
   if (mode === 'career') { cfg = { mode, time: level.time, zone: level.zone, ax: level.ax, w: level.w, vary: level.vary, assist: level.assist, pre: level.pre }; scene = St.sceneById(level.scene); goal = goalText(level.goal.type, level.goal.stars[0]) }
-  if (mode === 'sudden') cfg = { mode, time: 0, zone: 'choice', ax: 0, w: .4, vary: 0, assist: .74, pre: .7 };
-  if (mode === 'money') { cfg = { mode, time: ALLSTAR_TIME, zone: 3, ax: 0, w: 0, vary: 0, assist: .78, pre: .8 }; St.markAllstar() }
-  if (mode === 'overtime') cfg = { mode, time: 30, zone: 'choice', ax: .9, w: .55, vary: 0, assist: .74, pre: .7, bonusTime: true };
-  if (mode === 'weekly') { const r = St.weeklyRules(); cfg = { mode, time: r.time, zone: r.zone, ax: r.ax, w: r.w, vary: r.vary, assist: .72, pre: .6 }; scene = St.sceneById(r.scene); goal = L(r.name) }
+  if (mode === 'sudden') cfg = { mode, time: 0, zone: 'choice', ax: 0, w: .4, vary: 0, assist: .88, pre: .7 };
+  if (mode === 'money') { cfg = { mode, time: ALLSTAR_TIME, zone: 3, ax: 0, w: 0, vary: 0, assist: .88, pre: .8 }; St.markAllstar() }
+  if (mode === 'overtime') cfg = { mode, time: 30, zone: 'choice', ax: .9, w: .55, vary: 0, assist: .88, pre: .7, bonusTime: true };
+  if (mode === 'weekly') { const r = St.weeklyRules(); cfg = { mode, time: r.time, zone: r.zone, ax: r.ax, w: r.w, vary: r.vary, assist: .88, pre: .6 }; scene = St.sceneById(r.scene); goal = L(r.name) }
   run = { mode, level, cfg }; hudKey = '';
   E.setBanners(trophies()); E.setSkins(skins(scene)); E.startSession(cfg);
   closeSheets(); $('#menu').classList.add('off'); $('#hud').classList.add('on');
@@ -448,6 +449,7 @@ initBackend().then(k => {
   if (view === 'ranks') renderRanks(); console.info('backend:', k, acc);
 });
 initAds();
+forceUpdate();
 // hidden developer switch: 7 quick taps on the Profile stats toggle Google's test ads on this phone
 let devTaps = 0, devTimer;
 $('#profStats').addEventListener('click', () => {

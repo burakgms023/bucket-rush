@@ -20,6 +20,7 @@
     "@capacitor/haptics": "^9.0.0",
     "@capacitor/ios": "^9.1.1",
     "@capacitor/local-notifications": "^9.0.0",
+    "@capawesome/capacitor-app-update": "^8.1.1",
     "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/bungee": "^5.3.1",
     "@fontsource/rubik": "^5.3.1",
