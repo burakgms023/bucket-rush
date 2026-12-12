@@ -63,7 +63,7 @@ Not: Firebase, veriyi bizim adımıza işleyen bir hizmet sağlayıcı. Google'�
 - Kategori: **Oyunlar > Spor**
 - E-posta: bucketrushgames@gmail.com · Web sitesi: **https://bucketrushgames.github.io** (app-ads.txt orada yayında) · Telefon: boş
 - Metinler: store/listing.md · İkon: store/icon-512.png · Öne çıkan görsel: store/feature-graphic.png
-- Ekran görüntüleri: store/tr-1..6 (Türkçe), store/en-1..6 (İngilizce)
+- Ekran görüntüleri: store/graphics/tr/1..6 (Türkçe), store/graphics/en/1..6 (İngilizce); raw/ klasörleri yükleme, onlar çerçevesiz ham hâli
 
 ## 4. Kapalı test (kişisel hesap şartı: 12 test kullanıcısı, 14 gün)
 1. Test > Kapalı test > Yeni kanal oluştur

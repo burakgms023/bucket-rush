@@ -1,4 +1,4 @@
-<p align="center"><img src="store/feature-graphic.png" alt="Basketball: Bucket Rush" width="100%"></p>
+<p align="center"><img src="store/graphics/feature-1024x500.png" alt="Basketball: Bucket Rush" width="100%"></p>
 
 <h1 align="center">Basketball: Bucket Rush</h1>
 
@@ -24,12 +24,12 @@
 
 <table>
   <tr>
-    <td align="center"><img src="store/en-1-menu.png" alt="Main menu" width="150"><br><sub><b>Home</b></sub></td>
-    <td align="center"><img src="store/en-2-shot.png" alt="Shooting" width="150"><br><sub><b>The shot</b></sub></td>
-    <td align="center"><img src="store/en-3-score.png" alt="Result screen" width="150"><br><sub><b>Results</b></sub></td>
-    <td align="center"><img src="store/en-4-shop.png" alt="Shop" width="150"><br><sub><b>Shop</b></sub></td>
-    <td align="center"><img src="store/en-5-missions.png" alt="Missions" width="150"><br><sub><b>Missions</b></sub></td>
-    <td align="center"><img src="store/en-6-league.png" alt="Weekly league" width="150"><br><sub><b>League</b></sub></td>
+    <td align="center"><img src="store/graphics/en/1-menu.png" alt="Main menu" width="150"><br><sub><b>Home</b></sub></td>
+    <td align="center"><img src="store/graphics/en/2-shot.png" alt="Shooting" width="150"><br><sub><b>The shot</b></sub></td>
+    <td align="center"><img src="store/graphics/en/3-score.png" alt="Threes" width="150"><br><sub><b>Threes</b></sub></td>
+    <td align="center"><img src="store/graphics/en/4-shop.png" alt="Shop" width="150"><br><sub><b>Shop</b></sub></td>
+    <td align="center"><img src="store/graphics/en/5-missions.png" alt="Missions" width="150"><br><sub><b>Missions</b></sub></td>
+    <td align="center"><img src="store/graphics/en/6-league.png" alt="Weekly league" width="150"><br><sub><b>League</b></sub></td>
   </tr>
 </table>
 
